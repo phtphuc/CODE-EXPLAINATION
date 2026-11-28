@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đọc code game Chợ Hồ Thị Kỷ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--line:#ece8f7;--text:#1e1b3a;--muted:#64607d;--accent:#7c3aed;--code:#fcfbff;
+  --k:#d6336c;--t:#7c3aed;--s:#059669;--n:#ea580c;--c:#9ca3b8;--p:#db2777;--fn:#0284c7;--sa1:#7c3aed;--sa2:#ec4899;
+  --mono:"JetBrains Mono","Cascadia Code",Consolas,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:linear-gradient(135deg,#f3eeff,#e8f8ff 50%,#fff1f7);color:var(--text);font-family:"Be Vietnam Pro",system-ui,sans-serif;overflow:hidden}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#deck{width:1280px;height:720px;position:relative;transform-origin:center;flex:none}
+.slide{position:absolute;inset:0;padding:30px 44px 40px;border-radius:16px;overflow:hidden;box-shadow:0 18px 50px rgba(124,58,237,.14);
+  background:radial-gradient(520px 380px at 100% 0%,#ffe1f0 0%,transparent 70%),radial-gradient(600px 420px at 0% 100%,#d9f6ff 0%,transparent 70%),var(--bg);
+  opacity:0;transform:translateX(60px) scale(.98);pointer-events:none;transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.slide.past{transform:translateX(-60px) scale(.98)}
+.slide.active{opacity:1;transform:none;pointer-events:auto}
+.slide.active .in{animation:rise .6s both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.slide::after{content:"";position:absolute;left:0;top:0;width:8px;height:100%;background:linear-gradient(180deg,var(--sa1),var(--sa2))}
+.hdr{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.qn{font-weight:800;font-size:17px;letter-spacing:.06em;color:#fff;background:linear-gradient(135deg,var(--sa1),var(--sa2));box-shadow:0 6px 16px -6px var(--sa1);padding:6px 16px;border-radius:999px;white-space:nowrap}
+h1{font-size:60px;line-height:1.1;font-weight:800;text-wrap:balance}
+h2{font-size:34px;line-height:1.2;font-weight:800}
+h3{font-size:21px;font-weight:700;margin-bottom:6px;color:var(--accent)}
+p,li{font-size:20px;line-height:1.45}
+.muted{color:var(--muted)}
+ul{list-style:none}
+ul li{position:relative;padding-left:26px;margin:6px 0}
+ul li::before{content:"";position:absolute;left:4px;top:.6em;width:10px;height:10px;border-radius:3px;background:linear-gradient(135deg,var(--sa1),var(--sa2))}
+.grad{background:linear-gradient(90deg,#7c3aed,#ec4899 55%,#f97316);-webkit-background-clip:text;background-clip:text;color:transparent}
+code.i{font-family:var(--mono);font-size:.88em;background:#fdf0f7;border:1px solid #f9d3e6;padding:0 6px;border-radius:6px;color:#be185d}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.cols4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:0 8px 24px -12px rgba(124,58,237,.25);border-top:5px solid #7c3aed;margin-bottom:12px}
+.card.bad{border-top-color:#e11d48;background:linear-gradient(180deg,#fff1f3,#fff)}
+.card.good{border-top-color:#10b981;background:linear-gradient(180deg,#ecfdf5,#fff)}
+.card p{font-size:16px}
+.note{margin-top:12px;padding:10px 16px;border-left:5px solid #f59e0b;background:linear-gradient(90deg,#fff7e0,#fffdf6);border-radius:8px;font-size:17px;line-height:1.4}
+.note.blue{border-color:#8b5cf6;background:linear-gradient(90deg,#f3edff,#fbf9ff)}
+.code{font-family:var(--mono);font-size:14.5px;line-height:1.45;background:var(--code);border:1px solid var(--line);border-radius:12px;padding:10px 0;overflow:hidden}
+.code .ln{padding:0 14px 0 8px;white-space:pre;transition:background .4s,box-shadow .4s;display:flex}
+.code .no{color:#c9c3e0;width:24px;flex:none;text-align:right;margin-right:12px;user-select:none}
+.k{color:var(--k);font-weight:600}.t{color:var(--t);font-weight:600}.s{color:var(--s)}.n{color:var(--n)}.c{color:var(--c);font-style:italic}.p{color:var(--p)}.fn{color:var(--fn)}
+.code .ln.cur{background:rgba(245,158,11,.2);box-shadow:inset 5px 0 #f59e0b}
+.code-title{font-family:var(--mono);font-size:14px;color:var(--muted);margin:0 0 5px 4px;font-weight:600}
+.f{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.f.on{opacity:1;transform:none}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:18px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.35}
+th{background:linear-gradient(90deg,#f1eaff,#e6f8fd);font-weight:700}
+tr:last-child td{border-bottom:none}
+.console{font-family:var(--mono);font-size:16px;line-height:1.5;background:linear-gradient(135deg,#1e1b3a,#2a1f4d);border-radius:12px;padding:10px 16px;color:#e6f0ff;white-space:pre;min-height:60px}
+.console::before{content:"● ● ●";display:block;color:#f472b6;font-size:11px;letter-spacing:3px;margin-bottom:4px}
+.console .ty{color:#fbbf24;font-weight:600}
+.console .ok{color:#34d399;font-weight:600}
+.console .f{display:block;transform:none}
+.vars{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.var{display:flex;align-items:center;gap:10px}
+.vn{font-family:var(--mono);font-size:17px;color:var(--t);font-weight:600}
+.vb{display:inline-flex;align-items:center;justify-content:center;min-width:56px;height:40px;padding:0 10px;border-radius:10px;background:#fff;border:2px solid #c4b5fd;font-family:var(--mono);font-size:17px;font-weight:700}
+.say{margin-top:12px;padding:10px 16px;border-radius:12px;background:linear-gradient(135deg,#1e1b3a,#2a1f4d);color:#fff;font-size:17px;line-height:1.4;min-height:62px}
+.say::before{content:"▶ ";color:#fbbf24}
+.pop{animation:pop .45s}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.25)}100%{transform:none;opacity:1}}
+.title-wrap{height:100%;display:flex;flex-direction:column;justify-content:center}
+.kicker{font-family:var(--mono);color:#db2777;font-size:22px;margin-bottom:18px;font-weight:600}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;animation:float 9s ease-in-out infinite}
+@keyframes float{50%{transform:translate(30px,-25px)}}
+.agenda{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ag{background:#fff;border:1px solid var(--line);border-left:5px solid #7c3aed;border-radius:12px;padding:11px 14px;cursor:pointer;transition:all .2s;font-size:19px}
+.ag:hover,.ag:focus-visible{border-color:#ec4899;transform:translateY(-3px);box-shadow:0 10px 24px -10px rgba(236,72,153,.45);outline:none}
+.ag b{color:#db2777;margin-right:6px;font-family:var(--mono)}
+/* Sơ đồ tầng công cụ */
+.stack{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tool{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:0 8px 22px -14px rgba(124,58,237,.35);position:relative}
+.tool .tg{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tool h4{font-size:22px;font-weight:800;margin:2px 0 4px}
+.tool p{font-size:15px;line-height:1.35}
+.tool.lang{border-left:6px solid #7c3aed}.tool.eng{border-left:6px solid #ec4899}.tool.dev{border-left:6px solid #0284c7}.tool.ship{border-left:6px solid #10b981}
+/* Lớp canvas */
+.layers{position:relative;height:330px;perspective:900px;margin-top:6px}
+.layer{position:absolute;left:40px;width:420px;height:200px;border-radius:14px;transform:rotateX(52deg) rotateZ(-28deg);transform-origin:center;display:flex;align-items:flex-start;justify-content:flex-start;padding:14px 18px;font-weight:800;font-size:20px;transition:top .6s ease}
+.layer.f,.layer.f.on{transform:rotateX(52deg) rotateZ(-28deg)}
+.layer.l3{top:150px;background:linear-gradient(135deg,#bae6fd,#a7f3d0);color:#064e3b;box-shadow:0 20px 40px -20px #0284c7}
+.layer.l2{top:70px;background:rgba(255,255,255,.55);border:2px dashed #ec4899;color:#9d174d}
+.layer.l1{top:-10px;background:rgba(255,255,255,.35);border:2px dashed #7c3aed;color:#5b21b6;font-size:17px}
+/* Sơ đồ mạng */
+.net{display:flex;align-items:center;gap:14px;justify-content:space-between;margin-top:6px}
+.phone{background:#fff;border:2px solid #c4b5fd;border-radius:16px;padding:10px 12px;text-align:center;font-weight:700;font-size:15px;width:130px}
+.phone .sc{height:56px;border-radius:8px;background:linear-gradient(135deg,#bae6fd,#fbcfe8);margin-bottom:6px}
+.srv{background:linear-gradient(135deg,#1e1b3a,#2a1f4d);color:#fff;border-radius:16px;padding:14px;text-align:center;width:220px}
+.srv b{display:block;font-size:19px;color:#fbbf24}
+.srv span{font-size:14px;font-family:var(--mono)}
+.wire{flex:1;height:4px;background:repeating-linear-gradient(90deg,#c4b5fd 0 10px,transparent 10px 18px);position:relative;border-radius:2px;min-width:30px}
+.wire i{position:absolute;top:-6px;width:16px;height:16px;border-radius:50%;background:#ec4899;animation:pkt 1.8s linear infinite}
+.wire.r i{animation-direction:reverse;background:#7c3aed}
+@keyframes pkt{from{left:0}to{left:calc(100% - 16px)}}
+/* Băng chuyền tổng kết */
+.flow{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+.st{flex:1;min-width:130px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;border-top:5px solid #7c3aed}
+.st b{display:block;font-family:var(--mono);font-size:13px;color:#db2777}
+.st h4{font-size:18px;margin:2px 0}
+.st p{font-size:14px;line-height:1.35}
+.arrow{align-self:center;font-size:24px;color:#c4b5fd;font-weight:800}
+#bar{position:fixed;left:0;bottom:0;height:5px;background:linear-gradient(90deg,#7c3aed,#ec4899,#f97316);transition:width .4s;z-index:5}
+#nav{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;align-items:center;z-index:5;font-family:var(--mono);font-size:14px;color:var(--muted)}
+#nav button{background:#fff;color:var(--text);border:1px solid var(--line);border-radius:8px;width:36px;height:32px;cursor:pointer;font-size:16px}
+#nav button:focus-visible{outline:3px solid #7c3aed}
+#hint{position:fixed;left:16px;bottom:12px;font-size:13px;color:#8a91b4;z-index:5}
+@media (max-width:700px){#hint{display:none}}
+@media (prefers-reduced-motion:reduce){.slide,.f,.layer{transition:none}.slide.active .in,.pop,.orb,.wire i{animation:none}}
+.phonebox{display:flex;justify-content:center;margin:8px 0}
+.scr{min-width:300px;height:120px;border:4px solid #1e1b3a;border-radius:18px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;color:#5b21b6;background:linear-gradient(135deg,#f3edff,#e0f7ff)}
+.stage{position:relative;height:250px;margin-top:12px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#fdf4ff,#e6f8fd)}
+.who{position:absolute;width:150px;height:110px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--mono);color:#fff;box-shadow:0 10px 22px -10px #1e1b3a}
+.who b{font-family:"Be Vietnam Pro",sans-serif;font-size:22px}
+.who.a{left:150px;top:30px;background:#7c3aed;z-index:1}
+.who.b{left:230px;top:100px;background:#ec4899;z-index:2}
+.axis{position:absolute;left:14px;bottom:10px;font-size:14px;color:var(--muted)}
+.clock{font-family:var(--mono);font-size:64px;font-weight:700;text-align:center;padding:10px;border-radius:14px;background:linear-gradient(135deg,#1e1b3a,#2a1f4d);color:#fbbf24;margin-top:6px;font-variant-numeric:tabular-nums}
+.meter{margin-top:16px}
+.track{height:26px;border-radius:13px;background:#efeaff;overflow:hidden}
+.fill{height:100%;width:0;font-size:0;background:linear-gradient(90deg,#7c3aed,#ec4899);transition:width .6s ease}
+.ticks{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-top:4px;font-family:var(--mono)}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="deck">
+
+<!-- ===== TITLE ===== -->
+<section class="slide" id="title">
+  <div class="orb" style="width:380px;height:380px;background:#f9a8d4;right:-60px;top:-80px"></div>
+  <div class="orb" style="width:300px;height:300px;background:#7dd3fc;left:40%;bottom:-120px;animation-delay:-4s"></div>
+  <div class="title-wrap">
+    <div class="kicker in">// TypeScript · Chợ Hồ Thị Kỷ · 6 đoạn code</div>
+    <h1 class="in">Đọc code game<br><span class="grad">từ dễ tới khó hơn một chút</span></h1>
+    <p class="in muted" style="font-size:23px;margin-top:20px;max-width:980px">Sáu đoạn code thật trong game, chạy từng dòng với số liệu cụ thể: màn hình dọc hay ngang, ai đứng trước, đồng hồ 07:00, ví tiền, điểm bó hoa và đồng hồ đếm ngược.</p>
+    <p class="in" style="margin-top:36px;font-size:18px;color:#8a91b4">← → hoặc Space: từng bước · Shift+→: sang slide · F: toàn màn hình · A: hiện hết</p>
+  </div>
+</section>
+
+<!-- ===== AGENDA ===== -->
+<section class="slide" id="agenda">
+  <div class="hdr in"><h2>Mục lục</h2><span class="muted" style="font-size:18px">· bấm vào mục để nhảy tới</span></div>
+  <div class="agenda in">
+    <div class="ag" tabindex="0" data-goto="is-portrait"><b>01</b>isPortrait: dọc hay ngang</div>
+    <div class="ag" tabindex="0" data-goto="depth"><b>02</b>depthForY: ai đứng trước</div>
+    <div class="ag" tabindex="0" data-goto="format-time"><b>03</b>formatTime: 420 → "07:00"</div>
+    <div class="ag" tabindex="0" data-goto="wallet"><b>04</b>Wallet: ví tiền người chơi</div>
+    <div class="ag" tabindex="0" data-goto="bouquet"><b>05</b>bouquetPoints: điểm bó hoa</div>
+    <div class="ag" tabindex="0" data-goto="timer"><b>06</b>SessionTimer.update: đếm ngược</div>
+    <div class="ag" tabindex="0" data-goto="tong-ket"><b>07</b>Tổng kết: những mẫu hay gặp</div>
+  </div>
+  <div class="note blue in" style="margin-top:20px">Cả sáu đoạn đều không dùng Phaser. Chúng chỉ nhận số và trả số, nên dễ đọc, dễ test và máy chủ chơi mạng dùng lại được.</div>
+</section>
+
+<!-- ===== 1. isPortrait ===== -->
+<section class="slide" id="is-portrait">
+  <div class="hdr in"><span class="qn">ĐOẠN 1</span><h2><code class="i" style="font-size:30px">isPortrait</code>: điện thoại cầm dọc hay ngang?</h2></div>
+  <div class="cols" style="grid-template-columns:1.1fr 1fr">
+    <div>
+      <div class="code-title in">src/systems/Layout.ts</div>
+      <div class="in">
+<script type="text/x-ts" id="c1">
+export function isPortrait(width: number, height: number): boolean {
+  return height > width;
+}
+</script>
+      </div>
+      <div class="card in" style="margin-top:14px"><h3>Đọc từng chữ</h3>
+        <p><code class="i">export</code>: file khác được dùng hàm này.<br><code class="i">width: number</code>: tham số tên width, phải là số.<br><code class="i">: boolean</code>: hàm trả về đúng (<code class="i">true</code>) hoặc sai (<code class="i">false</code>).</p>
+      </div>
+    </div>
+    <div>
+      <div class="vars in">
+        <div class="var"><span class="vn">width</span><span class="vb" style="min-width:80px"><span id="p-w" data-v0="?">?</span></span></div>
+        <div class="var"><span class="vn">height</span><span class="vb" style="min-width:80px"><span id="p-h" data-v0="?">?</span></span></div>
+        <div class="var"><span class="vn">kết quả</span><span class="vb" style="min-width:90px"><span id="p-r" data-v0="?">?</span></span></div>
+      </div>
+      <div class="phonebox in"><div id="p-dev" class="scr" data-v0="">&nbsp;</div></div>
+      <div class="say">Bấm → để chạy từng bước.</div>
+      <i class="f" style="display:none" data-hl="c1:1" data-v="p-w:390;p-h:844" data-say="Điện thoại cầm dọc: rộng 390, cao 844 điểm ảnh. Hai số này được truyền vào hàm."></i>
+      <i class="f" style="display:none" data-hl="c1:2" data-v="p-r:true;p-dev:DỌC · khung 720×1280" data-say="So sánh 844 &gt; 390: đúng, nên trả về true. Game chọn khung dọc 720×1280."></i>
+      <i class="f" style="display:none" data-hl="c1:1" data-v="p-w:1280;p-h:720;p-r:?;p-dev:" data-say="Lần này là laptop: rộng 1280, cao 720."></i>
+      <i class="f" style="display:none" data-hl="c1:2" data-v="p-r:false;p-dev:NGANG · khung 1280×720" data-say="720 &gt; 1280: sai, trả về false. Game chọn khung ngang 1280×720 và chia màn hình theo cột."></i>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 2. depthForY ===== -->
+<section class="slide" id="depth">
+  <div class="hdr in"><span class="qn">ĐOẠN 2</span><h2><code class="i" style="font-size:30px">depthForY</code>: ai đứng trước thì vẽ đè lên</h2></div>
+  <div class="cols" style="grid-template-columns:1.1fr 1fr">
+    <div>
+      <div class="code-title in">src/entities/Player.ts</div>
+      <div class="in">
+<script type="text/x-ts" id="c2">
+// ai đứng thấp hơn (y lớn hơn) thì vẽ đè lên
+export function depthForY(y: number): number {
+  return 5 + y / 200;
+}
+</script>
+      </div>
+      <div class="stage in">
+        <div class="who a" id="d-a"><b>An</b><span>y = 300</span></div>
+        <div class="who b" id="d-b"><b>Bình</b><span>y = 500</span></div>
+        <div class="axis">y tăng dần ↓ (gần người xem hơn)</div>
+      </div>
+    </div>
+    <div>
+      <div class="vars in">
+        <div class="var"><span class="vn">depth An</span><span class="vb" style="min-width:80px"><span id="d-da" data-v0="?">?</span></span></div>
+        <div class="var"><span class="vn">depth Bình</span><span class="vb" style="min-width:80px"><span id="d-db" data-v0="?">?</span></span></div>
+      </div>
+      <div class="note in">Vì sao cộng 5? HUD (tiền, điểm, đồng hồ) có depth 100. Nhân vật bắt đầu từ 5 nên luôn nằm dưới HUD, không che mất chữ.</div>
+      <div class="say">Bấm → để chạy từng bước.</div>
+      <i class="f" style="display:none" data-hl="c2:2" data-say="Trong chợ, y là vị trí theo chiều dọc. y càng lớn thì nhân vật càng ở phía dưới, tức là gần người xem hơn."></i>
+      <i class="f" style="display:none" data-hl="c2:3" data-v="d-da:6.5" data-say="An đứng ở y = 300: 5 + 300 / 200 = 5 + 1,5 = 6,5."></i>
+      <i class="f" style="display:none" data-hl="c2:3" data-v="d-db:7.5" data-say="Bình đứng ở y = 500: 5 + 500 / 200 = 5 + 2,5 = 7,5."></i>
+      <i class="f" style="display:none" data-hl="" data-say="7,5 &gt; 6,5 nên Bình được vẽ sau, đè lên An. Nhìn như Bình đứng trước An, đúng với cảm giác chiều sâu."></i>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 3. formatTime ===== -->
+<section class="slide" id="format-time">
+  <div class="hdr in"><span class="qn">ĐOẠN 3</span><h2><code class="i" style="font-size:30px">formatTime</code>: đổi giây thành đồng hồ</h2></div>
+  <div class="cols" style="grid-template-columns:1.15fr 1fr">
+    <div class="in">
+      <div class="code-title">src/systems/SessionTimer.ts</div>
+<script type="text/x-ts" id="c3">
+export function formatTime(seconds: number): string {
+  const total = Math.ceil(Math.max(0, seconds));
+  const minutes = Math.floor(total / 60);
+  const secs = total % 60;
+  return `${String(minutes).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+}
+</script>
+      <table style="margin-top:14px;font-size:16px">
+        <tr><th>Hàm</th><th>Làm gì</th><th>Ví dụ</th></tr>
+        <tr><td><code class="i">Math.max(0, x)</code></td><td>Lấy số lớn hơn: âm thành 0</td><td>−5 → 0</td></tr>
+        <tr><td><code class="i">Math.ceil</code></td><td>Làm tròn lên</td><td>0,4 → 1</td></tr>
+        <tr><td><code class="i">Math.floor</code></td><td>Làm tròn xuống</td><td>1,25 → 1</td></tr>
+        <tr><td><code class="i">%</code></td><td>Lấy phần dư</td><td>75 % 60 = 15</td></tr>
+        <tr><td><code class="i">padStart(2,"0")</code></td><td>Thêm 0 cho đủ 2 chữ số</td><td>"7" → "07"</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="vars in">
+        <div class="var"><span class="vn">seconds</span><span class="vb" style="min-width:80px"><span id="t-s" data-v0="?">?</span></span></div>
+        <div class="var"><span class="vn">total</span><span class="vb" style="min-width:70px"><span id="t-t" data-v0="?">?</span></span></div>
+      </div>
+      <div class="vars in">
+        <div class="var"><span class="vn">minutes</span><span class="vb" style="min-width:70px"><span id="t-m" data-v0="?">?</span></span></div>
+        <div class="var"><span class="vn">secs</span><span class="vb" style="min-width:70px"><span id="t-x" data-v0="?">?</span></span></div>
+      </div>
+      <div class="clock in"><span id="t-out" data-v0="--:--">--:--</span></div>
+      <div class="say">Bấm → để chạy từng bước.</div>
+      <i class="f" style="display:none" data-hl="c3:1" data-v="t-s:75.4" data-say="Ví dụ: còn 75,4 giây. Số này được truyền vào tham số seconds."></i>
+      <i class="f" style="display:none" data-hl="c3:2" data-v="t-t:76" data-say="Math.max(0, 75,4) vẫn là 75,4. Math.ceil làm tròn lên thành 76. Làm tròn lên để khi còn 0,4 giây thì vẫn hiện 00:01, chưa báo hết giờ."></i>
+      <i class="f" style="display:none" data-hl="c3:3" data-v="t-m:1" data-say="76 / 60 = 1,27. Math.floor làm tròn xuống: 1 phút."></i>
+      <i class="f" style="display:none" data-hl="c3:4" data-v="t-x:16" data-say="76 % 60: chia 76 cho 60 được 1, dư 16. Vậy còn 16 giây lẻ."></i>
+      <i class="f" style="display:none" data-hl="c3:5" data-v="t-out:01:16" data-say="Ghép chuỗi: số 1 thêm 0 thành “01”, số 16 giữ nguyên. Kết quả “01:16” hiện trên HUD."></i>
+      <i class="f" style="display:none" data-hl="c3:2" data-v="t-s:-5;t-t:0;t-m:0;t-x:0;t-out:00:00" data-say="Trường hợp lạ: seconds = −5. Math.max đổi thành 0, nên đồng hồ hiện 00:00 chứ không hiện số âm."></i>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 4. Wallet ===== -->
+<section class="slide" id="wallet">
+  <div class="hdr in"><span class="qn">ĐOẠN 4</span><h2><code class="i" style="font-size:30px">Wallet</code>: ví tiền của người chơi</h2></div>
+  <div class="cols" style="grid-template-columns:1.15fr 1fr">
+    <div class="in">
+      <div class="code-title">src/systems/Economy.ts (bỏ bớt dòng trống)</div>
+<script type="text/x-ts" id="c4">
+export class Wallet {
+  private balance: number;
+  constructor(startVND: number) {
+    if (!Number.isFinite(startVND) || startVND < 0) {
+      throw new Error(`startVND không hợp lệ: ${startVND}`);
+    }
+    this.balance = startVND;
+  }
+  canAfford(priceVND: number): boolean {
+    return Number.isFinite(priceVND) && priceVND >= 0 && priceVND <= this.balance;
+  }
+  spend(priceVND: number): boolean {
+    if (!this.canAfford(priceVND)) return false;
+    this.balance -= priceVND;
+    return true;
+  }
+  earn(amountVND: number): void {
+    if (Number.isFinite(amountVND) && amountVND > 0) this.balance += amountVND;
+  }
+}
+</script>
+    </div>
+    <div>
+      <div class="vars in">
+        <div class="var"><span class="vn">balance</span><span class="vb" style="min-width:120px"><span id="w-b" data-v0="?">?</span></span></div>
+        <div class="var"><span class="vn">giá</span><span class="vb" style="min-width:100px"><span id="w-p" data-v0="–">–</span></span></div>
+        <div class="var"><span class="vn">trả về</span><span class="vb" style="min-width:80px"><span id="w-r" data-v0="–">–</span></span></div>
+      </div>
+      <div class="code-title in">Màn hình</div>
+      <div class="console in" style="min-height:150px;font-size:15px"><span class="f" data-hl="c4:3,7" data-v="w-b:50.000" data-say="new Wallet(50000): tạo ví, bắt đầu với 50.000đ. Dòng 4 kiểm tra số tiền ban đầu không âm, không phải chữ.">Ví mới: <span class="ty">50.000đ</span></span><span class="f" data-hl="c4:13-15" data-v="w-p:15.000;w-r:true;w-b:35.000" data-say="spend(15000) mua bánh tráng nướng. canAfford hỏi “15.000 ≤ 50.000?”: đủ. Trừ tiền còn 35.000đ, trả về true.">Mua bánh tráng nướng −15.000 → <span class="ok">35.000đ</span></span><span class="f" data-hl="c4:13" data-v="w-p:40.000;w-r:false" data-say="spend(40000) mua bó hoa lớn. 40.000 ≤ 35.000? Sai. Hàm thoát ngay ở dòng 13, không trừ đồng nào, trả về false. Game hiện thông báo không đủ tiền.">Mua bó hoa −40.000 → <span class="ty">không đủ tiền!</span></span><span class="f" data-hl="c4:17-18" data-v="w-p:+20.000;w-r:–;w-b:55.000" data-say="earn(20000): bán được hàng, cộng tiền lời. Ví còn 55.000đ.">Bán hoa +20.000 → <span class="ok">55.000đ</span></span><span class="f" data-hl="c4:18" data-v="w-p:−999" data-say="earn(−999): ai đó truyền số âm. Điều kiện amountVND &gt; 0 sai nên bỏ qua. Ví vẫn 55.000đ, không bị trừ lén.">Cộng −999 → <span class="ty">bị bỏ qua</span></span></div>
+      <div class="note blue in" style="font-size:16px"><code class="i">private balance</code>: chỉ ví tự đổi được số tiền. Code bên ngoài phải đi qua <code class="i">spend</code> hoặc <code class="i">earn</code>, nên không ai đặt tiền thành số âm được.</div>
+      <div class="say">Bấm → để chạy từng bước.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 5. bouquetPoints ===== -->
+<section class="slide" id="bouquet">
+  <div class="hdr in"><span class="qn">ĐOẠN 5</span><h2><code class="i" style="font-size:30px">bouquetPoints</code>: chấm điểm bó hoa</h2></div>
+  <div class="cols" style="grid-template-columns:1.15fr 1fr">
+    <div>
+      <div class="code-title in">src/systems/RoleScoring.ts</div>
+      <div class="in">
+<script type="text/x-ts" id="c5">
+export function bouquetPoints(colorScore: number, range: { min: number; max: number }): number {
+  if (!Number.isFinite(colorScore)) return range.min;
+  const t = Math.min(100, Math.max(0, colorScore)) / 100;
+  return round1(range.min + (range.max - range.min) * t);
+}
+</script>
+      </div>
+      <div class="meter in"><div class="track"><div class="fill" id="b-fill" data-v0="0"></div></div><div class="ticks"><span>5 điểm</span><span>12,5</span><span>20 điểm</span></div></div>
+      <div class="note in" style="font-size:16px">range = { min: 5, max: 20 } lấy từ <code class="i">scoring.json</code>. Muốn bó hoa đáng giá hơn thì sửa JSON, không sửa hàm.</div>
+    </div>
+    <div>
+      <div class="vars in">
+        <div class="var"><span class="vn">colorScore</span><span class="vb" style="min-width:80px"><span id="b-c" data-v0="?">?</span></span></div>
+        <div class="var"><span class="vn">t</span><span class="vb" style="min-width:70px"><span id="b-t" data-v0="?">?</span></span></div>
+        <div class="var"><span class="vn">điểm</span><span class="vb" style="min-width:70px"><span id="b-p" data-v0="?">?</span></span></div>
+      </div>
+      <div class="say">Bấm → để chạy từng bước.</div>
+      <i class="f" style="display:none" data-hl="c5:1" data-v="b-c:70" data-say="Người chơi bó hoa phối màu khá đẹp, được điểm màu 70 trên 100."></i>
+      <i class="f" style="display:none" data-hl="c5:2" data-say="Kiểm tra colorScore có phải số hợp lệ không. Là số 70 nên đi tiếp."></i>
+      <i class="f" style="display:none" data-hl="c5:3" data-v="b-t:0.7" data-say="Kẹp vào khoảng 0 đến 100 (70 vẫn là 70), rồi chia 100: t = 0,7, tức là 70% quãng đường."></i>
+      <i class="f" style="display:none" data-hl="c5:4" data-v="b-p:15.5;b-fill:70" data-say="5 + (20 − 5) × 0,7 = 5 + 10,5 = 15,5 điểm. round1 làm tròn 1 chữ số thập phân."></i>
+      <i class="f" style="display:none" data-hl="c5:3-4" data-v="b-c:130;b-t:1;b-p:20;b-fill:100" data-say="Nếu lỗi nào đó cho điểm màu 130? Math.min(100, …) kẹp lại còn 100, nên t = 1 và chỉ được tối đa 20 điểm."></i>
+      <i class="f" style="display:none" data-hl="c5:2" data-v="b-c:NaN;b-t:–;b-p:5;b-fill:0" data-say="Nếu colorScore không phải số (NaN), dòng 2 trả ngay điểm thấp nhất là 5. Game không bị lỗi giữa chừng."></i>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 6. SessionTimer.update ===== -->
+<section class="slide" id="timer">
+  <div class="hdr in"><span class="qn">ĐOẠN 6</span><h2><code class="i" style="font-size:30px">SessionTimer.update</code>: đếm ngược từng khung hình</h2></div>
+  <div class="cols" style="grid-template-columns:1.15fr 1fr">
+    <div class="in">
+      <div class="code-title">src/systems/SessionTimer.ts</div>
+<script type="text/x-ts" id="c6">
+update(deltaSeconds: number): void {
+  if (!this.running || this.expired) {
+    return;
+  }
+  if (!Number.isFinite(deltaSeconds) || deltaSeconds <= 0) {
+    return;
+  }
+  this.remaining = Math.max(0, this.remaining - deltaSeconds);
+  if (this.remaining === 0) {
+    this.expired = true;
+    this.running = false;
+    this.onExpire?.();
+  }
+}
+</script>
+    </div>
+    <div>
+      <div class="vars in">
+        <div class="var"><span class="vn">running</span><span class="vb" style="min-width:80px"><span id="s-r" data-v0="true">true</span></span></div>
+        <div class="var"><span class="vn">expired</span><span class="vb" style="min-width:80px"><span id="s-e" data-v0="false">false</span></span></div>
+      </div>
+      <div class="vars in">
+        <div class="var"><span class="vn">delta</span><span class="vb" style="min-width:90px"><span id="s-d" data-v0="–">–</span></span></div>
+        <div class="var"><span class="vn">remaining</span><span class="vb" style="min-width:100px"><span id="s-m" data-v0="0.030">0.030</span></span></div>
+      </div>
+      <div class="clock in"><span id="s-c" data-v0="00:01">00:01</span></div>
+      <div class="say">Bấm → để chạy từng bước.</div>
+      <i class="f" style="display:none" data-hl="c6:1" data-v="s-d:0.016" data-say="Cuối phiên chơi, chỉ còn 0,03 giây. Phaser gọi update với delta 0,016 giây (một khung hình ở 60 hình/giây)."></i>
+      <i class="f" style="display:none" data-hl="c6:2-4" data-say="Đồng hồ đang chạy và chưa hết giờ, nên không thoát. (Lúc bấm P tạm dừng, running = false và hàm thoát ngay ở đây.)"></i>
+      <i class="f" style="display:none" data-hl="c6:5-7" data-say="delta là số dương hợp lệ. Nếu delta âm thì đồng hồ sẽ chạy ngược, nên phải chặn."></i>
+      <i class="f" style="display:none" data-hl="c6:8" data-v="s-m:0.014" data-say="0,030 − 0,016 = 0,014 giây. Còn lớn hơn 0 nên chưa hết giờ. formatTime làm tròn lên vẫn hiện 00:01."></i>
+      <i class="f" style="display:none" data-hl="c6:1" data-v="s-d:0.016" data-say="Khung hình kế tiếp, update được gọi lại với delta 0,016."></i>
+      <i class="f" style="display:none" data-hl="c6:8" data-v="s-m:0;s-c:00:00" data-say="0,014 − 0,016 = −0,002. Math.max(0, …) kẹp về 0, không để thời gian âm."></i>
+      <i class="f" style="display:none" data-hl="c6:9-11" data-v="s-r:false;s-e:true" data-say="remaining bằng 0: đánh dấu đã hết giờ và dừng đồng hồ."></i>
+      <i class="f" style="display:none" data-hl="c6:12" data-say="Gọi onExpire đúng một lần. MapScene nhận tín hiệu này và chuyển sang ResultScene để hiện bảng xếp hạng."></i>
+      <i class="f" style="display:none" data-hl="c6:2-3" data-say="Các khung hình sau đó: expired = true nên thoát ngay ở dòng 2. onExpire không bị gọi lần hai."></i>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TỔNG KẾT ===== -->
+<section class="slide" id="tong-ket">
+  <div class="hdr in"><span class="qn">TỔNG KẾT</span><h2>Những mẫu code lặp đi lặp lại</h2></div>
+  <div class="cols4 in" style="grid-template-columns:repeat(3,1fr)">
+    <div class="card"><h3>Kiểm tra đầu vào trước</h3><p>Wallet, bouquetPoints, update đều chặn số âm hoặc NaN ngay dòng đầu. Dữ liệu sai không đi sâu vào game được.</p></div>
+    <div class="card"><h3>Kẹp giá trị</h3><p><code class="i">Math.max(0, …)</code> và <code class="i">Math.min(100, …)</code> giữ số trong khoảng cho phép: thời gian không âm, điểm không vượt trần.</p></div>
+    <div class="card"><h3>Thoát sớm bằng return</h3><p>Không thỏa điều kiện thì <code class="i">return</code> luôn, phần còn lại của hàm khỏi phải lồng trong if.</p></div>
+    <div class="card good"><h3>Số liệu nằm ngoài code</h3><p>5 và 20 điểm, 420 giây đều lấy từ file JSON. Chỉnh game mà không sửa hàm.</p></div>
+    <div class="card good"><h3>Không import Phaser</h3><p>Hàm chỉ nhận số và trả số. Vitest gọi thẳng để kiểm tra, máy chủ dùng lại được.</p></div>
+    <div class="card good"><h3>private</h3><p>Ví và đồng hồ giữ số liệu bên trong. Bên ngoài chỉ đổi được qua hàm đã kiểm tra.</p></div>
+  </div>
+  <div class="note blue in">Muốn tự thử: mở terminal trong thư mục <code class="i">cho-ho-thi-ky-buoc3</code>, chạy <code class="i">npm test</code>. File <code class="i">tests/SessionTimer.test.ts</code> kiểm tra đúng mấy trường hợp ở đoạn 3 và đoạn 6.</div>
+</section>
+
+</div></div>
+
+<div id="bar"></div>
+<div id="hint">← → / Space: từng bước · Shift+→: sang slide · Home: đầu · F: toàn màn hình · A: hiện hết</div>
+<div id="nav"><button id="prev" aria-label="Lùi">‹</button><span id="count">1/1</span><button id="next" aria-label="Tiếp">›</button></div>
+
+<script>
+(function(){
+  const KW=new Set("if else for while do return break continue switch case default class extends new delete true false import from export const let var function async await of in this throw try catch typeof private public readonly void null undefined FROM AS COPY RUN CMD WORKDIR ENV EXPOSE USER".split(" "));
+  const TY=new Set("number string boolean any Error Phaser MatchCore SessionTimer GameRegistry".split(" "));
+  const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  function hlLine(line){
+    if(/^\s*#/.test(line)) return '<span class="c">'+esc(line)+'</span>';
+    const re=/(\/\/.*$)|("(?:\\.|[^"\\])*")|\b(\d+(?:\.\d+)?|0x[0-9a-f]+)\b|\b([A-Za-z_]\w*)\b(\s*\()?/g;
+    let out="",last=0,m;
+    while((m=re.exec(line))){
+      out+=esc(line.slice(last,m.index));
+      if(m[1]) out+='<span class="c">'+esc(m[1])+'</span>';
+      else if(m[2]) out+='<span class="s">'+esc(m[2])+'</span>';
+      else if(m[3]) out+='<span class="n">'+m[3]+'</span>';
+      else if(m[4]){
+        const w=m[4];
+        const cls=KW.has(w)?"k":TY.has(w)?"t":m[5]?"fn":"";
+        out+=(cls?'<span class="'+cls+'">'+w+'</span>':w)+(m[5]?esc(m[5]):"");
+      }
+      last=re.lastIndex;
+    }
+    return out+esc(line.slice(last));
+  }
+  // Cây thư mục: tên đậm, chú thích mờ, không tô cú pháp
+  const tree=l=>{const m=l.match(/^(.*?\S)(\s{2,})(.*)$/);return m?'<span class="t">'+esc(m[1])+'</span>'+m[2]+'<span class="c">'+esc(m[3])+'</span>':'<span class="t">'+esc(l)+'</span>'};
+  document.querySelectorAll('script[type^="text/x-"]').forEach(sc=>{
+    const lines=sc.textContent.replace(/^\n/,"").replace(/\s+$/,"").split("\n");
+    const fn=sc.type==="text/x-tree"?tree:hlLine;
+    const div=document.createElement("div");
+    div.className="code";
+    if(sc.id) div.id=sc.id;
+    div.innerHTML=lines.map((l,i)=>'<div class="ln"><span class="no">'+(i+1)+'</span><span>'+(fn(l)||" ")+'</span></div>').join("");
+    sc.replaceWith(div);
+  });
+
+  const deck=document.getElementById("deck");
+  const slides=[...document.querySelectorAll(".slide")];
+  let cur=0,step=0;
+  const frags=i=>[...slides[i].querySelectorAll(".f")];
+  function fit(){deck.style.transform=`scale(${Math.min(innerWidth/1280,innerHeight/720)*0.97})`}
+  addEventListener("resize",fit);fit();
+  function parse(f,key,m){(f.dataset[key]||"").split(";").filter(Boolean).forEach(p=>{const j=p.indexOf(":");m[p.slice(0,j)]=p.slice(j+1)})}
+  function applyState(){
+    const s=slides[cur],hl={},vv={};
+    frags(cur).slice(0,step).forEach(f=>{
+      if("hl" in f.dataset){const h={};parse(f,"hl",h);Object.keys(hl).forEach(k=>{if(!(k in h))hl[k]=""});Object.assign(hl,h)}
+      parse(f,"v",vv)});
+    s.querySelectorAll(".code").forEach(c=>{
+      const want=new Set();
+      (hl[c.id]||"").split(",").filter(Boolean).forEach(r=>{const [a,b]=r.split("-").map(Number);for(let i=a;i<=(b||a);i++)want.add(i)});
+      [...c.querySelectorAll(".ln")].forEach((l,i)=>l.classList.toggle("cur",want.has(i+1)));
+    });
+    s.querySelectorAll("[data-v0]").forEach(e=>{
+      const nv=vv[e.id]??e.dataset.v0;
+      if(e.classList.contains("fill"))e.style.width=nv+"%";if(e.textContent!==nv){e.textContent=nv;e.classList.remove("pop");void e.offsetWidth;e.classList.add("pop")}
+    });
+  }
+  function render(){
+    slides.forEach((s,i)=>{
+      s.classList.toggle("active",i===cur);
+      s.classList.toggle("past",i<cur);
+      frags(i).forEach((f,k)=>f.classList.toggle("on",i===cur&&k<step));
+    });
+    let say=null;
+    frags(cur).slice(0,step).forEach(f=>{if(f.dataset.say)say=f.dataset.say});
+    const sy=slides[cur].querySelector(".say");
+    if(sy&&!sy.dataset.d0)sy.dataset.d0=sy.textContent;
+    if(sy) sy.textContent=say||sy.dataset.d0;
+    document.getElementById("count").textContent=(cur+1)+"/"+slides.length;
+    document.getElementById("bar").style.width=((cur+1)/slides.length*100)+"%";
+    applyState();
+    history.replaceState(null,"","#"+slides[cur].id);
+  }
+  function next(){const n=frags(cur).length;if(step<n)step++;else if(cur<slides.length-1){cur++;step=0}render()}
+  function prev(){if(step>0)step--;else if(cur>0){cur--;step=frags(cur).length}render()}
+  function go(i,s=0){cur=Math.max(0,Math.min(slides.length-1,i));step=s;render()}
+  addEventListener("keydown",e=>{
+    if(e.target.dataset&&e.target.dataset.goto&&e.key==="Enter"){e.target.click();return}
+    if(["ArrowRight","PageDown"," ","Enter"].includes(e.key)){e.preventDefault();e.shiftKey?go(cur+1):next()}
+    else if(["ArrowLeft","PageUp","Backspace"].includes(e.key)){e.preventDefault();e.shiftKey?go(cur-1):prev()}
+    else if(e.key==="Home")go(0);
+    else if(e.key==="End")go(slides.length-1);
+    else if(e.key==="f"||e.key==="F"){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()?.catch(()=>{})}
+    else if(e.key==="a"||e.key==="A"){step=frags(cur).length;render()}
+  });
+  document.getElementById("next").onclick=next;
+  document.getElementById("prev").onclick=prev;
+  document.querySelectorAll("[data-goto]").forEach(el=>el.onclick=()=>go(slides.findIndex(s=>s.id===el.dataset.goto)));
+  let tx=null;
+  addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});
+  addEventListener("touchend",e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)dx<0?next():prev();tx=null});
+  const idx=slides.findIndex(s=>s.id===location.hash.slice(1));
+  go(idx>=0?idx:0);
+  addEventListener("hashchange",()=>{const j=slides.findIndex(s=>s.id===location.hash.slice(1));if(j>=0&&j!==cur)go(j)});
+})();
+</script>
+</body>
+</html>

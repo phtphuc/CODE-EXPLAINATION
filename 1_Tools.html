@@ -1,0 +1,701 @@
+<title>Chợ Hồ Thị Kỷ được làm ra thế nào</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--line:#ece8f7;--text:#1e1b3a;--muted:#64607d;--accent:#7c3aed;--code:#fcfbff;
+  --k:#d6336c;--t:#7c3aed;--s:#059669;--n:#ea580c;--c:#9ca3b8;--p:#db2777;--fn:#0284c7;--sa1:#7c3aed;--sa2:#ec4899;
+  --mono:"JetBrains Mono","Cascadia Code",Consolas,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:linear-gradient(135deg,#f3eeff,#e8f8ff 50%,#fff1f7);color:var(--text);font-family:"Be Vietnam Pro",system-ui,sans-serif;overflow:hidden}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#deck{width:1280px;height:720px;position:relative;transform-origin:center;flex:none}
+.slide{position:absolute;inset:0;padding:30px 44px 40px;border-radius:16px;overflow:hidden;box-shadow:0 18px 50px rgba(124,58,237,.14);
+  background:radial-gradient(520px 380px at 100% 0%,#ffe1f0 0%,transparent 70%),radial-gradient(600px 420px at 0% 100%,#d9f6ff 0%,transparent 70%),var(--bg);
+  opacity:0;transform:translateX(60px) scale(.98);pointer-events:none;transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.slide.past{transform:translateX(-60px) scale(.98)}
+.slide.active{opacity:1;transform:none;pointer-events:auto}
+.slide.active .in{animation:rise .6s both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.slide::after{content:"";position:absolute;left:0;top:0;width:8px;height:100%;background:linear-gradient(180deg,var(--sa1),var(--sa2))}
+.hdr{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.qn{font-weight:800;font-size:17px;letter-spacing:.06em;color:#fff;background:linear-gradient(135deg,var(--sa1),var(--sa2));box-shadow:0 6px 16px -6px var(--sa1);padding:6px 16px;border-radius:999px;white-space:nowrap}
+h1{font-size:60px;line-height:1.1;font-weight:800;text-wrap:balance}
+h2{font-size:34px;line-height:1.2;font-weight:800}
+h3{font-size:21px;font-weight:700;margin-bottom:6px;color:var(--accent)}
+p,li{font-size:20px;line-height:1.45}
+.muted{color:var(--muted)}
+ul{list-style:none}
+ul li{position:relative;padding-left:26px;margin:6px 0}
+ul li::before{content:"";position:absolute;left:4px;top:.6em;width:10px;height:10px;border-radius:3px;background:linear-gradient(135deg,var(--sa1),var(--sa2))}
+.grad{background:linear-gradient(90deg,#7c3aed,#ec4899 55%,#f97316);-webkit-background-clip:text;background-clip:text;color:transparent}
+code.i{font-family:var(--mono);font-size:.88em;background:#fdf0f7;border:1px solid #f9d3e6;padding:0 6px;border-radius:6px;color:#be185d}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.cols4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:0 8px 24px -12px rgba(124,58,237,.25);border-top:5px solid #7c3aed;margin-bottom:12px}
+.card.bad{border-top-color:#e11d48;background:linear-gradient(180deg,#fff1f3,#fff)}
+.card.good{border-top-color:#10b981;background:linear-gradient(180deg,#ecfdf5,#fff)}
+.card p{font-size:16px}
+.note{margin-top:12px;padding:10px 16px;border-left:5px solid #f59e0b;background:linear-gradient(90deg,#fff7e0,#fffdf6);border-radius:8px;font-size:17px;line-height:1.4}
+.note.blue{border-color:#8b5cf6;background:linear-gradient(90deg,#f3edff,#fbf9ff)}
+.code{font-family:var(--mono);font-size:14.5px;line-height:1.45;background:var(--code);border:1px solid var(--line);border-radius:12px;padding:10px 0;overflow:hidden}
+.code .ln{padding:0 14px 0 8px;white-space:pre;transition:background .4s,box-shadow .4s;display:flex}
+.code .no{color:#c9c3e0;width:24px;flex:none;text-align:right;margin-right:12px;user-select:none}
+.k{color:var(--k);font-weight:600}.t{color:var(--t);font-weight:600}.s{color:var(--s)}.n{color:var(--n)}.c{color:var(--c);font-style:italic}.p{color:var(--p)}.fn{color:var(--fn)}
+.code .ln.cur{background:rgba(245,158,11,.2);box-shadow:inset 5px 0 #f59e0b}
+.code-title{font-family:var(--mono);font-size:14px;color:var(--muted);margin:0 0 5px 4px;font-weight:600}
+.f{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.f.on{opacity:1;transform:none}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:18px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.35}
+th{background:linear-gradient(90deg,#f1eaff,#e6f8fd);font-weight:700}
+tr:last-child td{border-bottom:none}
+.console{font-family:var(--mono);font-size:16px;line-height:1.5;background:linear-gradient(135deg,#1e1b3a,#2a1f4d);border-radius:12px;padding:10px 16px;color:#e6f0ff;white-space:pre;min-height:60px}
+.console::before{content:"● ● ●";display:block;color:#f472b6;font-size:11px;letter-spacing:3px;margin-bottom:4px}
+.console .ty{color:#fbbf24;font-weight:600}
+.console .ok{color:#34d399;font-weight:600}
+.console .f{display:block;transform:none}
+.vars{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.var{display:flex;align-items:center;gap:10px}
+.vn{font-family:var(--mono);font-size:17px;color:var(--t);font-weight:600}
+.vb{display:inline-flex;align-items:center;justify-content:center;min-width:56px;height:40px;padding:0 10px;border-radius:10px;background:#fff;border:2px solid #c4b5fd;font-family:var(--mono);font-size:17px;font-weight:700}
+.say{margin-top:12px;padding:10px 16px;border-radius:12px;background:linear-gradient(135deg,#1e1b3a,#2a1f4d);color:#fff;font-size:17px;line-height:1.4;min-height:62px}
+.say::before{content:"▶ ";color:#fbbf24}
+.pop{animation:pop .45s}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.25)}100%{transform:none;opacity:1}}
+.title-wrap{height:100%;display:flex;flex-direction:column;justify-content:center}
+.kicker{font-family:var(--mono);color:#db2777;font-size:22px;margin-bottom:18px;font-weight:600}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;animation:float 9s ease-in-out infinite}
+@keyframes float{50%{transform:translate(30px,-25px)}}
+.agenda{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ag{background:#fff;border:1px solid var(--line);border-left:5px solid #7c3aed;border-radius:12px;padding:11px 14px;cursor:pointer;transition:all .2s;font-size:19px}
+.ag:hover,.ag:focus-visible{border-color:#ec4899;transform:translateY(-3px);box-shadow:0 10px 24px -10px rgba(236,72,153,.45);outline:none}
+.ag b{color:#db2777;margin-right:6px;font-family:var(--mono)}
+/* Sơ đồ tầng công cụ */
+.stack{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tool{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:0 8px 22px -14px rgba(124,58,237,.35);position:relative}
+.tool .tg{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tool h4{font-size:22px;font-weight:800;margin:2px 0 4px}
+.tool p{font-size:15px;line-height:1.35}
+.tool.lang{border-left:6px solid #7c3aed}.tool.eng{border-left:6px solid #ec4899}.tool.dev{border-left:6px solid #0284c7}.tool.ship{border-left:6px solid #10b981}
+/* Lớp canvas */
+.layers{position:relative;height:330px;perspective:900px;margin-top:6px}
+.layer{position:absolute;left:40px;width:420px;height:200px;border-radius:14px;transform:rotateX(52deg) rotateZ(-28deg);transform-origin:center;display:flex;align-items:flex-start;justify-content:flex-start;padding:14px 18px;font-weight:800;font-size:20px;transition:top .6s ease}
+.layer.f,.layer.f.on{transform:rotateX(52deg) rotateZ(-28deg)}
+.layer.l3{top:150px;background:linear-gradient(135deg,#bae6fd,#a7f3d0);color:#064e3b;box-shadow:0 20px 40px -20px #0284c7}
+.layer.l2{top:70px;background:rgba(255,255,255,.55);border:2px dashed #ec4899;color:#9d174d}
+.layer.l1{top:-10px;background:rgba(255,255,255,.35);border:2px dashed #7c3aed;color:#5b21b6;font-size:17px}
+/* Sơ đồ mạng */
+.net{display:flex;align-items:center;gap:14px;justify-content:space-between;margin-top:6px}
+.phone{background:#fff;border:2px solid #c4b5fd;border-radius:16px;padding:10px 12px;text-align:center;font-weight:700;font-size:15px;width:130px}
+.phone .sc{height:56px;border-radius:8px;background:linear-gradient(135deg,#bae6fd,#fbcfe8);margin-bottom:6px}
+.srv{background:linear-gradient(135deg,#1e1b3a,#2a1f4d);color:#fff;border-radius:16px;padding:14px;text-align:center;width:220px}
+.srv b{display:block;font-size:19px;color:#fbbf24}
+.srv span{font-size:14px;font-family:var(--mono)}
+.wire{flex:1;height:4px;background:repeating-linear-gradient(90deg,#c4b5fd 0 10px,transparent 10px 18px);position:relative;border-radius:2px;min-width:30px}
+.wire i{position:absolute;top:-6px;width:16px;height:16px;border-radius:50%;background:#ec4899;animation:pkt 1.8s linear infinite}
+.wire.r i{animation-direction:reverse;background:#7c3aed}
+@keyframes pkt{from{left:0}to{left:calc(100% - 16px)}}
+/* Băng chuyền tổng kết */
+.flow{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+.st{flex:1;min-width:130px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;border-top:5px solid #7c3aed}
+.st b{display:block;font-family:var(--mono);font-size:13px;color:#db2777}
+.st h4{font-size:18px;margin:2px 0}
+.st p{font-size:14px;line-height:1.35}
+.arrow{align-self:center;font-size:24px;color:#c4b5fd;font-weight:800}
+#bar{position:fixed;left:0;bottom:0;height:5px;background:linear-gradient(90deg,#7c3aed,#ec4899,#f97316);transition:width .4s;z-index:5}
+#nav{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;align-items:center;z-index:5;font-family:var(--mono);font-size:14px;color:var(--muted)}
+#nav button{background:#fff;color:var(--text);border:1px solid var(--line);border-radius:8px;width:36px;height:32px;cursor:pointer;font-size:16px}
+#nav button:focus-visible{outline:3px solid #7c3aed}
+#hint{position:fixed;left:16px;bottom:12px;font-size:13px;color:#8a91b4;z-index:5}
+@media (max-width:700px){#hint{display:none}}
+@media (prefers-reduced-motion:reduce){.slide,.f,.layer{transition:none}.slide.active .in,.pop,.orb,.wire i{animation:none}}
+</style>
+
+<div id="viewport"><div id="deck">
+
+<!-- ===== TITLE ===== -->
+<section class="slide" id="title">
+  <div class="orb" style="width:380px;height:380px;background:#f9a8d4;right:-60px;top:-80px"></div>
+  <div class="orb" style="width:300px;height:300px;background:#7dd3fc;left:40%;bottom:-120px;animation-delay:-4s"></div>
+  <div class="title-wrap">
+    <div class="kicker in">// TypeScript · Phaser · Three.js · Vite · Node · Docker</div>
+    <h1 class="in">Chợ Hồ Thị Kỷ<br><span class="grad">được làm ra như thế nào?</span></h1>
+    <p class="in muted" style="font-size:23px;margin-top:20px;max-width:980px">Đi lần lượt từng công cụ đã dùng để dựng game: viết bằng ngôn ngữ gì, mỗi thư viện lo phần nào, code nằm ở file nào, và làm sao game từ máy mình lên được <code class="i">cho-ho-thi-ky.onrender.com</code>.</p>
+    <p class="in" style="margin-top:36px;font-size:18px;color:#8a91b4">← → hoặc Space: từng bước · Shift+→: sang slide · F: toàn màn hình · A: hiện hết</p>
+  </div>
+</section>
+
+<!-- ===== AGENDA ===== -->
+<section class="slide" id="agenda">
+  <div class="hdr in"><h2>Mục lục</h2><span class="muted" style="font-size:18px">· bấm vào mục để nhảy tới</span></div>
+  <div class="agenda in">
+    <div class="ag" tabindex="0" data-goto="toan-canh"><b>01</b>Bức tranh toàn cảnh</div>
+    <div class="ag" tabindex="0" data-goto="ngon-ngu"><b>02</b>Ngôn ngữ: TypeScript, JSON, HTML</div>
+    <div class="ag" tabindex="0" data-goto="thu-muc"><b>03</b>Code nằm ở đâu</div>
+    <div class="ag" tabindex="0" data-goto="vite"><b>04</b>Vite: chạy thử &amp; đóng gói</div>
+    <div class="ag" tabindex="0" data-goto="phaser"><b>05</b>Phaser: khung game &amp; các màn</div>
+    <div class="ag" tabindex="0" data-goto="vong-lap"><b>06</b>Vòng lặp game: create &amp; update</div>
+    <div class="ag" tabindex="0" data-goto="threejs"><b>07</b>Three.js: chợ 3D</div>
+    <div class="ag" tabindex="0" data-goto="du-lieu"><b>08</b>File JSON: chỉnh game không cần code</div>
+    <div class="ag" tabindex="0" data-goto="choi-mang"><b>09</b>Máy chủ Node: chơi nhiều thiết bị</div>
+    <div class="ag" tabindex="0" data-goto="kiem-thu"><b>10</b>Vitest: tự kiểm tra code</div>
+    <div class="ag" tabindex="0" data-goto="len-mang"><b>11</b>Docker + Render: đưa lên mạng</div>
+    <div class="ag" tabindex="0" data-goto="tong-ket"><b>12</b>Tổng kết: một vòng sửa game</div>
+  </div>
+</section>
+
+<!-- ===== TOÀN CẢNH ===== -->
+<section class="slide" id="toan-canh">
+  <div class="hdr in"><span class="qn">BƯỚC 1</span><h2>Bức tranh toàn cảnh: mỗi công cụ một việc</h2></div>
+  <div class="stack">
+    <div class="tool lang f" data-say="TypeScript là ngôn ngữ viết gần hết game. Nó là JavaScript có thêm kiểu dữ liệu, nên gõ sai tên biến hay truyền sai kiểu là báo lỗi ngay lúc viết."><div class="tg">Ngôn ngữ</div><h4>TypeScript</h4><p>Viết luật chơi, nhân vật, màn chơi, máy chủ. ~8.600 dòng trong <code class="i">src/</code> và <code class="i">server/</code>.</p></div>
+    <div class="tool lang f" data-say="JSON chứa số liệu: giá món, thời gian phiên, danh sách NPC, câu thoại. Muốn chỉnh game thì sửa JSON, không cần đụng code."><div class="tg">Dữ liệu</div><h4>JSON</h4><p>16 file trong <code class="i">src/config/</code>: giá, món ăn, NPC, câu thoại, thời gian.</p></div>
+    <div class="tool lang f" data-say="HTML chỉ là cái vỏ: một trang trống gọi file main.ts. Mọi thứ hiện ra đều do code TypeScript vẽ."><div class="tg">Trang web</div><h4>HTML + CSS</h4><p><code class="i">index.html</code> (game) và <code class="i">phong.html</code> (trang tạo phòng).</p></div>
+    <div class="tool eng f" data-say="Phaser là game engine 2D chạy trên trình duyệt. Nó lo các màn chơi, đọc phím và chạm, vẽ HUD, menu, âm thanh."><div class="tg">Game engine</div><h4>Phaser 3.80</h4><p>Quản lý các màn (scene), đọc phím/chạm, vẽ HUD và menu, phát âm thanh.</p></div>
+    <div class="tool eng f" data-say="Three.js vẽ khung cảnh 3D bằng WebGL: các quầy, mái che, nhân vật dạng hình phẳng đứng trong không gian, camera đi theo sau lưng người chơi."><div class="tg">Đồ họa 3D</div><h4>Three.js</h4><p>Vẽ chợ 3D, ánh sáng, bóng đổ, camera góc thứ ba.</p></div>
+    <div class="tool dev f" data-say="Vite là công cụ cho lập trình viên. Lúc làm: mở máy chủ thử ở localhost:5173, sửa code là trình duyệt tự tải lại. Lúc xong: gom hết thành thư mục dist gọn nhẹ."><div class="tg">Công cụ build</div><h4>Vite</h4><p>Chạy thử ở <code class="i">localhost:5173</code>, sửa là thấy ngay; đóng gói ra <code class="i">dist/</code>.</p></div>
+    <div class="tool dev f" data-say="Vitest chạy các bài kiểm tra tự động: 17 file test kiểm tra tính điểm, đồng hồ, di chuyển, máy chủ… Sửa xong chạy npm test để biết có làm hỏng gì không."><div class="tg">Kiểm thử</div><h4>Vitest</h4><p>17 file test trong <code class="i">tests/</code> tự kiểm tra luật chơi sau mỗi lần sửa.</p></div>
+    <div class="tool dev f" data-say="Node.js chạy TypeScript ngoài trình duyệt, làm máy chủ. Thư viện ws mở kết nối WebSocket để các điện thoại gửi phím bấm và nhận trạng thái chợ liên tục."><div class="tg">Máy chủ</div><h4>Node.js + ws</h4><p>Giữ phòng chơi, nhận phím bấm của từng máy qua WebSocket.</p></div>
+    <div class="tool ship f" data-say="Docker đóng game và máy chủ vào một hộp chạy được ở đâu cũng giống nhau. Render lấy hộp đó chạy trên mạng, máy chủ ở Singapore."><div class="tg">Đưa lên mạng</div><h4>Docker + Render</h4><p>Đóng hộp game + máy chủ, chạy online ở Singapore (gói miễn phí).</p></div>
+    <div class="tool ship f" data-say="Git lưu lịch sử mọi lần sửa, GitHub giữ bản trên mạng. Mỗi lần đẩy code lên GitHub, Render tự build lại."><div class="tg">Lưu trữ</div><h4>Git + GitHub</h4><p>Lưu lịch sử sửa đổi; đẩy lên là Render tự cập nhật.</p></div>
+    <div class="tool ship f" data-say="Mấy công cụ phụ: tsx chạy thẳng file .ts không cần build, esbuild gói máy chủ thành 1 file, pngjs cắt ảnh nhân vật từ các tấm ảnh lớn trong thư mục image."><div class="tg">Công cụ phụ</div><h4>tsx · esbuild · pngjs</h4><p>Chạy nhanh file .ts, gói máy chủ, cắt sprite nhân vật.</p></div>
+    <div class="tool lang f" data-say="Và Claude Code: viết code, chạy test, mở trình duyệt thử game, sửa theo phản hồi chơi thử. Bạn ra quyết định thiết kế, Claude gõ code."><div class="tg">Người viết code</div><h4>Claude Code</h4><p>Viết code, chạy test, mở game thử, sửa theo đợt chơi thử.</p></div>
+  </div>
+  <div class="say">Bấm → để hiện từng công cụ.</div>
+</section>
+
+<!-- ===== NGÔN NGỮ ===== -->
+<section class="slide" id="ngon-ngu">
+  <div class="hdr in"><span class="qn">BƯỚC 2</span><h2>Ngôn ngữ: TypeScript khác JavaScript ở đâu?</h2></div>
+  <div class="cols" style="grid-template-columns:1.05fr 1fr">
+    <div class="in">
+      <div class="code-title">src/systems/SessionTimer.ts (rút gọn)</div>
+<script type="text/x-ts" id="cl">
+export class SessionTimer {
+  private remaining: number;
+  private running = false;
+
+  constructor(private readonly durationSeconds: number) {
+    if (durationSeconds <= 0) {
+      throw new Error("durationSeconds phải là số dương");
+    }
+    this.remaining = durationSeconds;
+  }
+
+  update(deltaSeconds: number): void {
+    if (!this.running) return;
+    this.remaining -= deltaSeconds;
+  }
+}
+</script>
+      <div class="console" style="margin-top:10px;min-height:70px"><span class="f" data-hl="cl:5" data-v="l-type:number;l-err:new SessionTimer(&quot;7 phút&quot;)" data-say="Thử gọi new SessionTimer(&quot;7 phút&quot;): truyền chữ vào chỗ cần số. TypeScript báo lỗi đỏ ngay trong trình soạn thảo, chưa cần chạy game."><span class="ty">✗ lỗi:</span> "7 phút" không phải kiểu number</span></div>
+    </div>
+    <div>
+      <div class="vars in">
+        <div class="var"><span class="vn">kiểu của remaining</span><span class="vb" style="min-width:120px"><span id="l-type" data-v0="?">?</span></span></div>
+      </div>
+      <div class="vars in">
+        <div class="var"><span class="vn">thử gọi</span><span class="vb" style="min-width:300px;font-size:15px"><span id="l-err" data-v0="–">–</span></span></div>
+      </div>
+      <table class="in" style="font-size:16px">
+        <tr><th>Ngôn ngữ</th><th>Dùng cho</th><th>Đuôi file</th></tr>
+        <tr><td><b>TypeScript</b></td><td>Toàn bộ logic game &amp; máy chủ</td><td><code class="i">.ts</code></td></tr>
+        <tr><td><b>JSON</b></td><td>Số liệu, câu thoại, danh sách</td><td><code class="i">.json</code></td></tr>
+        <tr><td><b>HTML/CSS</b></td><td>Vỏ trang, nền, chữ trang tạo phòng</td><td><code class="i">.html</code></td></tr>
+        <tr><td><b>JavaScript</b></td><td>Công cụ cắt sprite</td><td><code class="i">.mjs</code></td></tr>
+        <tr><td><b>Dockerfile</b></td><td>Công thức đóng hộp máy chủ</td><td>không đuôi</td></tr>
+      </table>
+      <div class="say">Bấm → để chạy từng bước.</div>
+      <i class="f" style="display:none" data-hl="cl:2" data-v="l-type:number" data-say="Dấu “: number” là phần TypeScript thêm vào: remaining chỉ được chứa số. JavaScript thường không có dòng ràng buộc này."></i>
+      <i class="f" style="display:none" data-hl="cl:6-8" data-say="Kiểm tra lúc chạy: nếu file cấu hình ghi thời lượng 0 hoặc âm thì báo lỗi sớm, khỏi để đồng hồ chạy sai."></i>
+      <i class="f" style="display:none" data-hl="cl:12-15" data-say="update được gọi mỗi khung hình với số giây vừa trôi qua, trừ dần thời gian còn lại. File này không import Phaser nên test riêng được."></i>
+      <i class="f" style="display:none" data-hl="" data-say="Trình duyệt không hiểu TypeScript. Vite dịch .ts thành JavaScript trước khi gửi cho trình duyệt (xem Bước 4)."></i>
+    </div>
+  </div>
+</section>
+
+<!-- ===== THƯ MỤC ===== -->
+<section class="slide" id="thu-muc">
+  <div class="hdr in"><span class="qn">BƯỚC 3</span><h2>Code nằm ở đâu: thư mục <code class="i" style="font-size:28px">cho-ho-thi-ky-buoc3/</code></h2></div>
+  <div class="cols" style="grid-template-columns:1fr 1.1fr">
+    <div class="in">
+      <div class="code-title">Cây thư mục</div>
+<script type="text/x-tree" id="ct">
+cho-ho-thi-ky-buoc3/
+├─ index.html          trang game
+├─ phong.html          trang tạo phòng
+├─ src/
+│  ├─ main.ts          điểm bắt đầu
+│  ├─ scenes/          9 màn chơi
+│  ├─ systems/         luật chơi, tính điểm
+│  ├─ entities/        nhân vật, HUD, menu
+│  ├─ view3d/          vẽ chợ 3D
+│  ├─ match/           MatchCore: lõi trận đấu
+│  ├─ net/             kết nối mạng
+│  └─ config/          16 file JSON
+├─ server/             máy chủ Node
+├─ public/sprites/     ảnh nhân vật
+├─ tests/              17 file test
+├─ tools/              cắt sprite
+├─ package.json        danh sách thư viện
+├─ vite.config.ts      cấu hình Vite
+└─ Dockerfile          đóng hộp lên mạng
+</script>
+    </div>
+    <div>
+      <div class="vars in">
+        <div class="var"><span class="vn">đang xem</span><span class="vb" style="min-width:240px;font-size:15px"><span id="d-cur" data-v0="–">–</span></span></div>
+      </div>
+      <div class="card in"><h3>Ví dụ file thật</h3><p style="font-family:var(--mono);font-size:15px;line-height:1.6" id="d-ex" data-v0="Bấm → để đi qua từng thư mục">Bấm → để đi qua từng thư mục</p></div>
+      <div class="note blue in">Chia nhỏ như vậy để mỗi file lo một việc. Luật chơi (<code class="i">systems/</code>, <code class="i">match/</code>) không phụ thuộc Phaser, nên máy chủ dùng lại được và test được.</div>
+      <div class="say">Bấm → để chạy từng bước.</div>
+      <i class="f" style="display:none" data-hl="ct:2" data-v="d-cur:index.html;d-ex:&lt;script src=&quot;/src/main.ts&quot;&gt;" data-say="Trình duyệt mở index.html trước. File này gần như trống, chỉ gọi src/main.ts."></i>
+      <i class="f" style="display:none" data-hl="ct:5" data-v="d-cur:src/main.ts;d-ex:new Phaser.Game({ scene: [...] })" data-say="main.ts tạo game Phaser, khai báo 9 màn chơi, đọc link phòng nếu chơi qua mạng."></i>
+      <i class="f" style="display:none" data-hl="ct:6" data-v="d-cur:src/scenes/;d-ex:IntroScene · RoleScene · TutorialScene · MapScene · ResultScene" data-say="Mỗi màn là một file: màn mở đầu, chọn vai, hướng dẫn, chợ chính, kết quả, và 2 màn chơi mạng."></i>
+      <i class="f" style="display:none" data-hl="ct:7" data-v="d-cur:src/systems/;d-ex:Economy.ts · ScoreKeeper.ts · NpcRoute.ts · SessionTimer.ts" data-say="systems/ chứa luật: tiền, điểm, đường đi của NPC, đồng hồ. Không vẽ gì, chỉ tính toán."></i>
+      <i class="f" style="display:none" data-hl="ct:8" data-v="d-cur:src/entities/;d-ex:Player.ts · PlayerHud.ts · ChoiceMenu.ts" data-say="entities/ là những thứ hiện trên màn: người chơi, thanh HUD, menu chọn món."></i>
+      <i class="f" style="display:none" data-hl="ct:9" data-v="d-cur:src/view3d/;d-ex:Market3D.ts · stallProps.ts · coords.ts" data-say="view3d/ vẽ chợ bằng Three.js: quầy, mái che, nhà xung quanh, camera."></i>
+      <i class="f" style="display:none" data-hl="ct:10" data-v="d-cur:src/match/;d-ex:MatchCore.ts" data-say="MatchCore là bộ não của một trận: nhận thao tác, cập nhật NPC, tính điểm. Chơi 1 máy hay chơi mạng đều dùng chung file này."></i>
+      <i class="f" style="display:none" data-hl="ct:12" data-v="d-cur:src/config/;d-ex:pricing.json · dishes.json · npcs.json · slang.json" data-say="config/ chứa toàn bộ số liệu bằng JSON. Đổi giá bóng bay hay câu thoại chỉ cần sửa ở đây."></i>
+      <i class="f" style="display:none" data-hl="ct:13" data-v="d-cur:server/;d-ex:index.ts · WsServer.ts · RoomManager.ts" data-say="server/ là máy chủ Node: tạo phòng, nhận người chơi, chạy MatchCore và gửi trạng thái về mọi máy."></i>
+      <i class="f" style="display:none" data-hl="ct:14,16" data-v="d-cur:public/ + tools/;d-ex:tools/make-sprites.mjs → public/sprites/nobita_walk.png" data-say="Ảnh nhân vật vẽ sẵn trong thư mục image/ được công cụ make-sprites cắt ra từng tư thế (đứng, đi, ngồi) và lưu vào public/sprites/."></i>
+      <i class="f" style="display:none" data-hl="ct:17-19" data-v="d-cur:file cấu hình;d-ex:package.json · vite.config.ts · Dockerfile" data-say="Ba file cấu hình ở gốc: package.json liệt kê thư viện và lệnh, vite.config.ts chỉnh Vite, Dockerfile chỉ cách đóng hộp."></i>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VITE ===== -->
+<section class="slide" id="vite">
+  <div class="hdr in"><span class="qn">BƯỚC 4</span><h2>Vite: chạy thử khi làm &amp; đóng gói khi xong</h2></div>
+  <div class="cols" style="grid-template-columns:1.1fr 1fr">
+    <div class="in">
+      <div class="code-title">vite.config.ts (rút gọn)</div>
+<script type="text/x-ts" id="cv">
+export default defineConfig({
+  base: "./",
+  server: {
+    port: 5173,
+    proxy: {
+      "/ws": { target: "ws://localhost:8080", ws: true },
+    },
+  },
+  build: {
+    rollupOptions: {
+      input: { main: "index.html", phong: "phong.html" },
+      output: { manualChunks: { three: ["three"] } },
+    },
+  },
+});
+</script>
+    </div>
+    <div>
+      <div class="vars in">
+        <div class="var"><span class="vn">chế độ</span><span class="vb" style="min-width:200px;font-size:16px"><span id="v-mode" data-v0="–">–</span></span></div>
+      </div>
+      <div class="code-title in">Terminal</div>
+      <div class="console in" style="min-height:190px;font-size:15px"><span class="f" data-hl="cv:3-4" data-v="v-mode:dev (đang làm)" data-say="npm run dev bật máy chủ thử của Vite ở cổng 5173. Mở localhost:5173 là thấy game."><span class="ty">&gt; npm run dev</span>
+  VITE v5.2.11  ready in 412 ms
+  ➜ Local: http://localhost:5173/</span><span class="f" data-say="Sửa một file .ts rồi lưu: Vite dịch lại đúng file đó và trình duyệt tự tải lại trong chưa tới 1 giây. Không cần build lại cả game.">  <span class="ok">[hmr]</span> MapScene.ts đã cập nhật</span><span class="f" data-hl="cv:9-14" data-v="v-mode:build (đóng gói)" data-say="npm run build: TypeScript kiểm lỗi, rồi Vite gom mọi file thành vài file JavaScript nén trong dist/. Three.js tách riêng một file cho trình duyệt tải song song."><span class="ty">&gt; npm run build</span>
+  dist/index.html
+  dist/phong.html
+  dist/assets/index-[mã].js   phaser + game
+  dist/assets/three-[mã].js   three.js</span></div>
+      <div class="say">Bấm → để chạy từng bước.</div>
+      <i class="f" style="display:none" data-hl="cv:5-7" data-say="proxy: khi chạy thử, trang game gọi /ws thì Vite chuyển sang máy chủ Node ở cổng 8080. Nhờ vậy thử chơi mạng ngay trên máy mình."></i>
+      <i class="f" style="display:none" data-hl="cv:2" data-say="base “./”: dùng đường dẫn tương đối, nên đặt thư mục dist ở đâu cũng chạy được, kể cả nhúng vào game chính."></i>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PHASER ===== -->
+<section class="slide" id="phaser">
+  <div class="hdr in"><span class="qn">BƯỚC 5</span><h2>Phaser: khung game và chuỗi màn chơi</h2></div>
+  <div class="cols" style="grid-template-columns:1.1fr 1fr">
+    <div class="in">
+      <div class="code-title">src/main.ts (rút gọn)</div>
+<script type="text/x-ts" id="cp">
+import Phaser from "phaser";
+
+const portrait = window.innerHeight > window.innerWidth;
+
+const game = new Phaser.Game({
+  type: Phaser.AUTO,
+  width: portrait ? 720 : 1280,
+  height: portrait ? 1280 : 720,
+  transparent: true,
+  scale: { mode: Phaser.Scale.FIT },
+  input: { activePointers: 3 },
+  scene: [PreloadScene, IntroScene, RoleScene,
+          TutorialScene, MapScene, ResultScene,
+          NetLobbyScene, NetMapScene],
+});
+</script>
+    </div>
+    <div>
+      <div class="vars in">
+        <div class="var"><span class="vn">khung</span><span class="vb" style="min-width:120px"><span id="p-size" data-v0="?">?</span></span></div>
+        <div class="var"><span class="vn">màn hiện tại</span><span class="vb" style="min-width:170px;font-size:16px"><span id="p-scene" data-v0="–">–</span></span></div>
+      </div>
+      <div class="card in"><h3>Phaser lo những gì</h3>
+        <ul style="font-size:16px"><li style="font-size:16px">Chuyển giữa các màn (scene)</li><li style="font-size:16px">Đọc bàn phím, chuột, chạm màn hình</li><li style="font-size:16px">Vẽ HUD: tiền, điểm, đồng hồ, menu</li><li style="font-size:16px">Nạp ảnh, phát âm thanh</li></ul>
+      </div>
+      <div class="say">Bấm → để chạy từng bước.</div>
+      <i class="f" style="display:none" data-hl="cp:3" data-say="Kiểm tra điện thoại đang cầm dọc hay ngang để chọn khung hình."></i>
+      <i class="f" style="display:none" data-hl="cp:5-8" data-v="p-size:1280×720" data-say="Tạo game Phaser. Màn ngang dùng khung 1280×720, cầm dọc thì 720×1280. AUTO: dùng WebGL nếu máy hỗ trợ."></i>
+      <i class="f" style="display:none" data-hl="cp:9" data-say="transparent: nền Phaser trong suốt để nhìn xuyên xuống lớp 3D bên dưới (xem Bước 7)."></i>
+      <i class="f" style="display:none" data-hl="cp:10-11" data-say="FIT: tự co giãn vừa mọi màn hình. activePointers 3: cho phép vừa giữ nút đi vừa bấm nút hành động trên điện thoại."></i>
+      <i class="f" style="display:none" data-hl="cp:12" data-v="p-scene:PreloadScene" data-say="Màn đầu tiên trong danh sách chạy trước: PreloadScene nạp toàn bộ ảnh nhân vật và quầy hàng."></i>
+      <i class="f" style="display:none" data-hl="cp:12" data-v="p-scene:IntroScene" data-say="Nạp xong thì sang IntroScene: màn mở đầu của chợ."></i>
+      <i class="f" style="display:none" data-hl="cp:12" data-v="p-scene:RoleScene" data-say="RoleScene: mỗi người chơi được chia vai (người bán hoa, người mua đồ ăn…)."></i>
+      <i class="f" style="display:none" data-hl="cp:13" data-v="p-scene:TutorialScene" data-say="TutorialScene: hướng dẫn phím bấm trước khi vào chợ."></i>
+      <i class="f" style="display:none" data-hl="cp:13" data-v="p-scene:MapScene" data-say="MapScene: màn chính, 7 phút trong chợ. Đây là nơi vòng lặp game chạy (slide sau)."></i>
+      <i class="f" style="display:none" data-hl="cp:13" data-v="p-scene:ResultScene" data-say="Hết giờ thì sang ResultScene: bảng xếp hạng và điểm từng người."></i>
+      <i class="f" style="display:none" data-hl="cp:14" data-v="p-scene:NetMapScene" data-say="Hai màn Net… dùng khi mỗi người chơi trên một điện thoại riêng, qua máy chủ."></i>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VÒNG LẶP ===== -->
+<section class="slide" id="vong-lap">
+  <div class="hdr in"><span class="qn">BƯỚC 6</span><h2>Vòng lặp game: <code class="i" style="font-size:28px">create()</code> một lần, <code class="i" style="font-size:28px">update()</code> 60 lần/giây</h2></div>
+  <div class="cols" style="grid-template-columns:1.2fr 1fr">
+    <div class="in">
+      <div class="code-title">src/scenes/MapScene.ts (rút gọn)</div>
+<script type="text/x-ts" id="cu">
+create(): void {
+  const drawn = drawMarket(this, this.setup.seed);
+  this.createHud();
+  this.core = new MatchCore({ playerIds, seed });
+  this.createPlayers();
+  this.setup3d();
+}
+
+update(_time: number, delta: number): void {
+  const deltaSeconds = delta / 1000;
+  for (const p of this.players) {
+    const dir = p.getDirection();
+    this.core.setDirection(p.id, dir);
+    if (p.justPressedAction()) this.core.command(p.id, "action");
+  }
+  this.core.step(deltaSeconds);
+  this.view3d?.render();
+  this.refreshHud();
+}
+</script>
+    </div>
+    <div>
+      <div class="vars in">
+        <div class="var"><span class="vn">khung hình</span><span class="vb"><span id="u-frame" data-v0="0">0</span></span></div>
+        <div class="var"><span class="vn">delta</span><span class="vb" style="min-width:90px"><span id="u-dt" data-v0="–">–</span></span></div>
+      </div>
+      <div class="vars in">
+        <div class="var"><span class="vn">phím</span><span class="vb" style="min-width:90px"><span id="u-key" data-v0="–">–</span></span></div>
+        <div class="var"><span class="vn">còn lại</span><span class="vb" style="min-width:90px"><span id="u-time" data-v0="07:00">07:00</span></span></div>
+      </div>
+      <div class="say">Bấm → để chạy từng bước.</div>
+      <i class="f" style="display:none" data-hl="cu:1-2" data-say="create() chạy đúng một lần khi vào chợ. drawMarket xếp các quầy theo seed, cùng seed thì chợ giống hệt nhau."></i>
+      <i class="f" style="display:none" data-hl="cu:3-6" data-say="Tạo HUD, tạo MatchCore (lõi luật chơi), tạo nhân vật và lớp 3D. Xong phần dựng cảnh."></i>
+      <i class="f" style="display:none" data-hl="cu:9-10" data-v="u-frame:1;u-dt:0.016 s" data-say="Từ giờ Phaser gọi update() khoảng 60 lần mỗi giây. delta là thời gian từ khung trước, ~16 mili giây."></i>
+      <i class="f" style="display:none" data-hl="cu:11-13" data-v="u-key:→" data-say="Đọc phím của từng người chơi: đang giữ mũi tên phải, báo hướng đi cho MatchCore."></i>
+      <i class="f" style="display:none" data-hl="cu:14" data-v="u-key:Space" data-say="Vừa bấm nút hành động: gửi lệnh “action” (mua món, trả giá, nói chuyện với NPC tùy chỗ đang đứng)."></i>
+      <i class="f" style="display:none" data-hl="cu:16" data-v="u-time:06:59" data-say="MatchCore bước tới một chút: di chuyển người chơi và NPC, trừ đồng hồ, cộng điểm nếu có."></i>
+      <i class="f" style="display:none" data-hl="cu:17-18" data-say="Vẽ lại cảnh 3D theo vị trí mới và cập nhật HUD. Hết một khung hình."></i>
+      <i class="f" style="display:none" data-hl="cu:9-18" data-v="u-frame:25.200;u-time:00:00" data-say="Lặp lại 60 lần/giây × 420 giây ≈ 25.200 khung hình cho một phiên 7 phút. Hết giờ thì sang ResultScene."></i>
+    </div>
+  </div>
+</section>
+
+<!-- ===== THREE.JS ===== -->
+<section class="slide" id="threejs">
+  <div class="hdr in"><span class="qn">BƯỚC 7</span><h2>Three.js: hai lớp vẽ chồng lên nhau</h2></div>
+  <div class="cols" style="grid-template-columns:1fr 1fr">
+    <div class="in">
+      <div class="layers">
+        <div class="layer l3 f" data-say="Lớp dưới cùng: canvas Three.js vẽ chợ 3D. Quầy hàng, mái che, đèn, bóng đổ, nhà sàn xung quanh.">Three.js · chợ 3D</div>
+        <div class="layer l2 f" data-say="Lớp giữa: canvas Phaser, nền trong suốt. Chỉ vẽ HUD, menu chọn món, chữ nổi “+20đ”.">Phaser · HUD, menu (nền trong suốt)</div>
+        <div class="layer l1 f" data-say="Lớp trên cùng là ngón tay và bàn phím của người chơi. Phaser nhận thao tác, đổi thành lệnh cho MatchCore, rồi cả hai lớp vẽ theo kết quả.">Bàn phím · chuột · chạm</div>
+      </div>
+    </div>
+    <div>
+      <div class="code-title in">src/view3d/Market3D.ts (trích)</div>
+<script type="text/x-ts" id="c3">
+// Chỉ vẽ theo dữ liệu, không chứa luật chơi.
+const TURN_SPEED = 0.007;   // xoay camera khi kéo chuột
+const SHOULDER = 26;        // camera lệch vai phải
+const DUSK_SKY = 0x2a3048;  // màu trời chạng vạng
+</script>
+      <div class="card in" style="margin-top:12px"><h3>Vì sao tách hai lớp?</h3><p>Phaser giỏi 2D, Three.js giỏi 3D. Tách ra thì mỗi thư viện làm phần mình giỏi, và luật chơi không biết gì về cách vẽ.</p></div>
+      <div class="say">Bấm → để chồng từng lớp.</div>
+      <i class="f" style="display:none" data-hl="c3:1" data-say="Market3D chỉ đọc trạng thái từ MatchCore (hoặc từ máy chủ) rồi vẽ ra. Đổi cách vẽ không ảnh hưởng luật chơi."></i>
+      <i class="f" style="display:none" data-hl="c3:2-4" data-say="Mấy hằng số chỉnh cảm giác camera và không khí: tốc độ xoay, camera đứng sau vai, màu trời chợ đêm."></i>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DỮ LIỆU ===== -->
+<section class="slide" id="du-lieu">
+  <div class="hdr in"><span class="qn">BƯỚC 8</span><h2>File JSON: chỉnh game mà không đụng code</h2></div>
+  <div class="cols">
+    <div class="in">
+      <div class="code-title">src/config/session.json</div>
+<script type="text/x-ts" id="cj">
+{
+  "durationSeconds": 420,
+  "playerCountMin": 1,
+  "playerCountMax": 4,
+  "maxScorePerPlayer": 400,
+  "rankingMode": "individual",
+  "allowSharedZones": true
+}
+</script>
+      <div class="note in">Muốn phiên chơi 5 phút: đổi <code class="i">420</code> thành <code class="i">300</code>, lưu file. Vite tải lại, xong.</div>
+    </div>
+    <div>
+      <div class="vars in">
+        <div class="var"><span class="vn">thời gian</span><span class="vb" style="min-width:90px"><span id="j-t" data-v0="?">?</span></span></div>
+        <div class="var"><span class="vn">người chơi</span><span class="vb" style="min-width:90px"><span id="j-p" data-v0="?">?</span></span></div>
+        <div class="var"><span class="vn">điểm tối đa</span><span class="vb" style="min-width:80px"><span id="j-s" data-v0="?">?</span></span></div>
+      </div>
+      <table class="in" style="font-size:16px">
+        <tr><th>File</th><th>Chứa gì</th></tr>
+        <tr><td><code class="i">pricing.json</code></td><td>Giá món, giá bóng bay, mức trả giá</td></tr>
+        <tr><td><code class="i">dishes.json</code></td><td>Thực đơn và nguyên liệu</td></tr>
+        <tr><td><code class="i">npcs.json</code></td><td>Người dạo chợ, đường đi, tốc độ</td></tr>
+        <tr><td><code class="i">slang.json</code></td><td>Từ lóng Sài Gòn trong câu thoại</td></tr>
+        <tr><td><code class="i">strings.vi.json</code></td><td>Mọi chữ tiếng Việt hiện trên màn</td></tr>
+      </table>
+      <div class="say">Bấm → để chạy từng bước.</div>
+      <i class="f" style="display:none" data-hl="cj:2" data-v="j-t:07:00" data-say="420 giây = 7 phút mỗi phiên. SessionTimer đọc số này, không ghi cứng trong code."></i>
+      <i class="f" style="display:none" data-hl="cj:3-4" data-v="j-p:1 – 4" data-say="Từ 1 đến 4 người chơi. Màn chơi tự chia màn hình theo số người."></i>
+      <i class="f" style="display:none" data-hl="cj:5-6" data-v="j-s:400" data-say="Mỗi người tối đa 400 điểm, xếp hạng từng cá nhân."></i>
+      <i class="f" style="display:none" data-hl="" data-say="Có test kiểm tra các file JSON (Data.test.ts): gõ thiếu dấu phẩy hay ghi giá âm là test báo đỏ ngay."></i>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CHƠI MẠNG ===== -->
+<section class="slide" id="choi-mang">
+  <div class="hdr in"><span class="qn">BƯỚC 9</span><h2>Máy chủ Node: mỗi người một điện thoại</h2></div>
+  <div class="net in">
+    <div class="phone"><div class="sc"></div>Điện thoại A</div>
+    <div class="wire"><i></i></div>
+    <div class="srv"><b>server/ (Node.js)</b><span>RoomManager · MatchCore</span></div>
+    <div class="wire r"><i></i></div>
+    <div class="phone"><div class="sc"></div>Điện thoại B</div>
+  </div>
+  <div class="cols" style="margin-top:16px;grid-template-columns:1.1fr 1fr">
+    <div class="in">
+      <div class="code-title">server/index.ts (rút gọn)</div>
+<script type="text/x-ts" id="cn">
+const registry = new GameRegistry();
+registry.register(choHoThiKyModule);
+
+const server = await startServer(registry, {
+  port: Number(process.env.PORT ?? 8080),
+  staticDir,  // phục vụ luôn thư mục dist/
+});
+</script>
+    </div>
+    <div>
+      <div class="vars in"><div class="var"><span class="vn">phòng</span><span class="vb" style="min-width:200px;font-size:15px"><span id="n-room" data-v0="chưa có">chưa có</span></span></div></div>
+      <div class="say">Bấm → để chạy từng bước.</div>
+      <i class="f" style="display:none" data-hl="cn:1-2" data-say="Đăng ký game Chợ Hồ Thị Kỷ với máy chủ. Sau này thêm game khác chỉ cần register thêm một module."></i>
+      <i class="f" style="display:none" data-hl="cn:4-7" data-v="n-room:chưa có" data-say="Mở máy chủ ở cổng 8080: vừa trả trang game (dist/), vừa nhận kết nối WebSocket ở /ws."></i>
+      <i class="f" style="display:none" data-v="n-room:?room=ABC123" data-say="Vào phong.html bấm tạo phòng, nhận link dạng ?room=ABC123&amp;player=an. Gửi link cho bạn bè."></i>
+      <i class="f" style="display:none" data-say="Mỗi điện thoại chỉ gửi phím bấm lên máy chủ. Máy chủ chạy MatchCore (đúng file chơi 1 máy dùng) nên không ai gian lận điểm được."></i>
+      <i class="f" style="display:none" data-say="Máy chủ gửi trạng thái chợ về mọi máy nhiều lần mỗi giây. Interpolator.ts làm mượt chuyển động giữa hai lần nhận để nhân vật không bị giật."></i>
+    </div>
+  </div>
+</section>
+
+<!-- ===== KIỂM THỬ ===== -->
+<section class="slide" id="kiem-thu">
+  <div class="hdr in"><span class="qn">BƯỚC 10</span><h2>Vitest: máy tự kiểm tra sau mỗi lần sửa</h2></div>
+  <div class="cols" style="grid-template-columns:1.1fr 1fr">
+    <div class="in">
+      <div class="code-title">tests/SessionTimer.test.ts (trích)</div>
+<script type="text/x-ts" id="ck">
+import { describe, it, expect } from "vitest";
+import { formatTime } from "../src/systems/SessionTimer";
+
+describe("formatTime", () => {
+  it("đổi 420 giây thành 07:00", () => {
+    expect(formatTime(420)).toBe("07:00");
+  });
+  it("về 00:00 khi bằng 0 hoặc âm", () => {
+    expect(formatTime(0)).toBe("00:00");
+    expect(formatTime(-5)).toBe("00:00");
+  });
+});
+</script>
+    </div>
+    <div>
+      <div class="vars in"><div class="var"><span class="vn">formatTime(420)</span><span class="vb" style="min-width:100px"><span id="k-r" data-v0="?">?</span></span></div></div>
+      <div class="code-title in">Terminal</div>
+      <div class="console in" style="min-height:180px;font-size:15px"><span class="f" data-say="npm test chạy toàn bộ 17 file test cùng lúc."><span class="ty">&gt; npm test</span></span><span class="f" data-hl="ck:5-7" data-v="k-r:&quot;07:00&quot;" data-say="Gọi formatTime(420), mong ra “07:00”. Đúng, test xanh."> <span class="ok">✓</span> đổi 420 giây thành 07:00</span><span class="f" data-hl="ck:8-11" data-v="k-r:&quot;00:00&quot;" data-say="Trường hợp biên: 0 giây và số âm đều phải hiện 00:00, không được hiện -00:05."> <span class="ok">✓</span> về 00:00 khi bằng 0 hoặc âm</span><span class="f" data-hl="" data-say="Cả 17 file xanh thì mới đẩy code lên. Có cái đỏ là biết ngay mình vừa làm hỏng chỗ nào."> <span class="ok">Test Files  17 passed</span></span></div>
+      <div class="say">Bấm → để chạy từng bước.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LÊN MẠNG ===== -->
+<section class="slide" id="len-mang">
+  <div class="hdr in"><span class="qn">BƯỚC 11</span><h2>Docker + Render: từ máy mình lên Internet</h2></div>
+  <div class="cols" style="grid-template-columns:1.1fr 1fr">
+    <div class="in">
+      <div class="code-title">Dockerfile (rút gọn)</div>
+<script type="text/x-docker" id="cd">
+# Bước 1: build trang game và gói máy chủ
+FROM node:22-alpine AS build
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY . .
+RUN npm run build && npm run build:server
+
+# Bước 2: chỉ giữ phần cần chạy
+FROM node:22-alpine
+COPY --from=build /app/dist ./dist
+COPY --from=build /app/dist-server ./dist-server
+CMD ["node", "dist-server/index.mjs"]
+</script>
+    </div>
+    <div>
+      <div class="vars in"><div class="var"><span class="vn">trạng thái</span><span class="vb" style="min-width:250px;font-size:15px"><span id="r-st" data-v0="trên máy mình">trên máy mình</span></span></div></div>
+      <div class="card good in"><h3>Địa chỉ chơi</h3><p style="font-family:var(--mono);font-size:16px">cho-ho-thi-ky.onrender.com</p><p style="font-size:14px" class="muted">Gói miễn phí: lâu không ai vào thì máy chủ ngủ, lần mở đầu chờ khoảng nửa phút.</p></div>
+      <div class="say">Bấm → để chạy từng bước.</div>
+      <i class="f" style="display:none" data-v="r-st:git push → GitHub" data-say="Đẩy code lên GitHub (kho phtphuc/cho-ho-thi-ky). Render thấy có bản mới và bắt đầu build."></i>
+      <i class="f" style="display:none" data-hl="cd:2-4" data-v="r-st:cài thư viện" data-say="Bắt đầu từ một máy Linux nhỏ có sẵn Node 22, cài đúng phiên bản thư viện ghi trong package-lock.json."></i>
+      <i class="f" style="display:none" data-hl="cd:5-6" data-v="r-st:đang build" data-say="Chép code vào, chạy Vite build ra dist/ và esbuild gói máy chủ thành một file dist-server/index.mjs."></i>
+      <i class="f" style="display:none" data-hl="cd:9-11" data-v="r-st:hộp gọn nhẹ" data-say="Bước 2 chỉ chép phần đã build sang hộp mới. Bỏ lại node_modules và code gốc nên hộp nhỏ, khởi động nhanh."></i>
+      <i class="f" style="display:none" data-hl="cd:12" data-v="r-st:đang chạy ở Singapore ✓" data-say="Chạy máy chủ. Render chạy hộp này ở Singapore, gần Việt Nam nên độ trễ thấp."></i>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TỔNG KẾT ===== -->
+<section class="slide" id="tong-ket">
+  <div class="hdr in"><span class="qn">TỔNG KẾT</span><h2>Một vòng sửa game, từ ý tưởng tới người chơi</h2></div>
+  <div class="flow">
+    <div class="st f" data-say="Bạn chơi thử và nói muốn đổi gì, ví dụ “người dạo chợ trả giá ác quá”."><b>1 · Ý tưởng</b><h4>Bạn</h4><p>Chơi thử, ghi lại chỗ muốn sửa</p></div>
+    <div class="arrow f">→</div>
+    <div class="st f" data-say="Claude tìm đúng file (pricing.json, NpcDialogue.ts…) và viết code bằng TypeScript hoặc chỉnh JSON."><b>2 · Viết code</b><h4>TypeScript / JSON</h4><p>Sửa trong <code class="i">src/</code></p></div>
+    <div class="arrow f">→</div>
+    <div class="st f" data-say="Vite đang chạy npm run dev nên trình duyệt tự tải lại, thấy thay đổi ngay."><b>3 · Xem ngay</b><h4>Vite</h4><p><code class="i">localhost:5173</code></p></div>
+    <div class="arrow f">→</div>
+    <div class="st f" data-say="Chạy npm test: 17 file test xanh mới đi tiếp."><b>4 · Kiểm tra</b><h4>Vitest</h4><p><code class="i">npm test</code></p></div>
+    <div class="arrow f">→</div>
+    <div class="st f" data-say="Commit và push lên GitHub. Lịch sử sửa đổi được lưu lại, lỡ hỏng thì quay về bản cũ được."><b>5 · Lưu</b><h4>Git + GitHub</h4><p><code class="i">git push</code></p></div>
+    <div class="arrow f">→</div>
+    <div class="st f" style="border-top-color:#10b981" data-say="Render tự build hộp Docker mới và chạy. Vài phút sau ai mở link cũng chơi bản mới."><b>6 · Lên mạng</b><h4>Docker + Render</h4><p>Người chơi thấy bản mới</p></div>
+  </div>
+  <div class="cols4 in" style="margin-top:18px">
+    <div class="card"><h3>Phaser</h3><p>Màn chơi, phím bấm, HUD. Khung xương 2D của game.</p></div>
+    <div class="card"><h3>Three.js</h3><p>Vẽ chợ 3D ở lớp dưới, chỉ vẽ chứ không quyết định luật.</p></div>
+    <div class="card"><h3>MatchCore</h3><p>Lõi luật chơi dùng chung cho chơi 1 máy và chơi mạng.</p></div>
+    <div class="card"><h3>Vite</h3><p>Chạy thử khi làm, đóng gói khi xong.</p></div>
+  </div>
+  <div class="say">Bấm → để đi hết một vòng.</div>
+</section>
+
+</div></div>
+
+<div id="bar"></div>
+<div id="hint">← → / Space: từng bước · Shift+→: sang slide · Home: đầu · F: toàn màn hình · A: hiện hết</div>
+<div id="nav"><button id="prev" aria-label="Lùi">‹</button><span id="count">1/1</span><button id="next" aria-label="Tiếp">›</button></div>
+
+<script>
+(function(){
+  const KW=new Set("if else for while do return break continue switch case default class extends new delete true false import from export const let var function async await of in this throw try catch typeof private public readonly void null undefined FROM AS COPY RUN CMD WORKDIR ENV EXPOSE USER".split(" "));
+  const TY=new Set("number string boolean any Error Phaser MatchCore SessionTimer GameRegistry".split(" "));
+  const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  function hlLine(line){
+    if(/^\s*#/.test(line)) return '<span class="c">'+esc(line)+'</span>';
+    const re=/(\/\/.*$)|("(?:\\.|[^"\\])*")|\b(\d+(?:\.\d+)?|0x[0-9a-f]+)\b|\b([A-Za-z_]\w*)\b(\s*\()?/g;
+    let out="",last=0,m;
+    while((m=re.exec(line))){
+      out+=esc(line.slice(last,m.index));
+      if(m[1]) out+='<span class="c">'+esc(m[1])+'</span>';
+      else if(m[2]) out+='<span class="s">'+esc(m[2])+'</span>';
+      else if(m[3]) out+='<span class="n">'+m[3]+'</span>';
+      else if(m[4]){
+        const w=m[4];
+        const cls=KW.has(w)?"k":TY.has(w)?"t":m[5]?"fn":"";
+        out+=(cls?'<span class="'+cls+'">'+w+'</span>':w)+(m[5]?esc(m[5]):"");
+      }
+      last=re.lastIndex;
+    }
+    return out+esc(line.slice(last));
+  }
+  // Cây thư mục: tên đậm, chú thích mờ, không tô cú pháp
+  const tree=l=>{const m=l.match(/^(.*?\S)(\s{2,})(.*)$/);return m?'<span class="t">'+esc(m[1])+'</span>'+m[2]+'<span class="c">'+esc(m[3])+'</span>':'<span class="t">'+esc(l)+'</span>'};
+  document.querySelectorAll('script[type^="text/x-"]').forEach(sc=>{
+    const lines=sc.textContent.replace(/^\n/,"").replace(/\s+$/,"").split("\n");
+    const fn=sc.type==="text/x-tree"?tree:hlLine;
+    const div=document.createElement("div");
+    div.className="code";
+    if(sc.id) div.id=sc.id;
+    div.innerHTML=lines.map((l,i)=>'<div class="ln"><span class="no">'+(i+1)+'</span><span>'+(fn(l)||" ")+'</span></div>').join("");
+    sc.replaceWith(div);
+  });
+
+  const deck=document.getElementById("deck");
+  const slides=[...document.querySelectorAll(".slide")];
+  let cur=0,step=0;
+  const frags=i=>[...slides[i].querySelectorAll(".f")];
+  function fit(){deck.style.transform=`scale(${Math.min(innerWidth/1280,innerHeight/720)*0.97})`}
+  addEventListener("resize",fit);fit();
+  function parse(f,key,m){(f.dataset[key]||"").split(";").filter(Boolean).forEach(p=>{const j=p.indexOf(":");m[p.slice(0,j)]=p.slice(j+1)})}
+  function applyState(){
+    const s=slides[cur],hl={},vv={};
+    frags(cur).slice(0,step).forEach(f=>{
+      if("hl" in f.dataset){const h={};parse(f,"hl",h);Object.keys(hl).forEach(k=>{if(!(k in h))hl[k]=""});Object.assign(hl,h)}
+      parse(f,"v",vv)});
+    s.querySelectorAll(".code").forEach(c=>{
+      const want=new Set();
+      (hl[c.id]||"").split(",").filter(Boolean).forEach(r=>{const [a,b]=r.split("-").map(Number);for(let i=a;i<=(b||a);i++)want.add(i)});
+      [...c.querySelectorAll(".ln")].forEach((l,i)=>l.classList.toggle("cur",want.has(i+1)));
+    });
+    s.querySelectorAll("[data-v0]").forEach(e=>{
+      const nv=vv[e.id]??e.dataset.v0;
+      if(e.textContent!==nv){e.textContent=nv;e.classList.remove("pop");void e.offsetWidth;e.classList.add("pop")}
+    });
+  }
+  function render(){
+    slides.forEach((s,i)=>{
+      s.classList.toggle("active",i===cur);
+      s.classList.toggle("past",i<cur);
+      frags(i).forEach((f,k)=>f.classList.toggle("on",i===cur&&k<step));
+    });
+    let say=null;
+    frags(cur).slice(0,step).forEach(f=>{if(f.dataset.say)say=f.dataset.say});
+    const sy=slides[cur].querySelector(".say");
+    if(sy&&!sy.dataset.d0)sy.dataset.d0=sy.textContent;
+    if(sy) sy.textContent=say||sy.dataset.d0;
+    document.getElementById("count").textContent=(cur+1)+"/"+slides.length;
+    document.getElementById("bar").style.width=((cur+1)/slides.length*100)+"%";
+    applyState();
+    history.replaceState(null,"","#"+slides[cur].id);
+  }
+  function next(){const n=frags(cur).length;if(step<n)step++;else if(cur<slides.length-1){cur++;step=0}render()}
+  function prev(){if(step>0)step--;else if(cur>0){cur--;step=frags(cur).length}render()}
+  function go(i,s=0){cur=Math.max(0,Math.min(slides.length-1,i));step=s;render()}
+  addEventListener("keydown",e=>{
+    if(e.target.dataset&&e.target.dataset.goto&&e.key==="Enter"){e.target.click();return}
+    if(["ArrowRight","PageDown"," ","Enter"].includes(e.key)){e.preventDefault();e.shiftKey?go(cur+1):next()}
+    else if(["ArrowLeft","PageUp","Backspace"].includes(e.key)){e.preventDefault();e.shiftKey?go(cur-1):prev()}
+    else if(e.key==="Home")go(0);
+    else if(e.key==="End")go(slides.length-1);
+    else if(e.key==="f"||e.key==="F"){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()?.catch(()=>{})}
+    else if(e.key==="a"||e.key==="A"){step=frags(cur).length;render()}
+  });
+  document.getElementById("next").onclick=next;
+  document.getElementById("prev").onclick=prev;
+  document.querySelectorAll("[data-goto]").forEach(el=>el.onclick=()=>go(slides.findIndex(s=>s.id===el.dataset.goto)));
+  let tx=null;
+  addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});
+  addEventListener("touchend",e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)dx<0?next():prev();tx=null});
+  const idx=slides.findIndex(s=>s.id===location.hash.slice(1));
+  go(idx>=0?idx:0);
+  addEventListener("hashchange",()=>{const j=slides.findIndex(s=>s.id===location.hash.slice(1));if(j>=0&&j!==cur)go(j)});
+})();
+</script>
