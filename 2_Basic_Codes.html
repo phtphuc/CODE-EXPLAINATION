@@ -127,239 +127,193 @@ tr:last-child td{border-bottom:none}
 .track{height:26px;border-radius:13px;background:#efeaff;overflow:hidden}
 .fill{height:100%;width:0;font-size:0;background:linear-gradient(90deg,#7c3aed,#ec4899);transition:width .6s ease}
 .ticks{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-top:4px;font-family:var(--mono)}
+
+.path{display:flex;gap:6px;align-items:stretch;margin:-4px 0 10px}
+.path .node{flex:1;background:#fff;border:1px solid var(--line);border-radius:10px;padding:4px 10px;line-height:1.25}
+.path .node b{display:block;font-family:var(--mono);font-size:12.5px;color:#be185d}
+.path .node span{font-size:13px;color:var(--muted)}
+.path .node.me{border:2px solid var(--accent);background:#f3edff}
+.path .arrow{font-size:18px}
+.tag{font-size:12px;font-weight:800;letter-spacing:.06em;color:#db2777;margin-bottom:4px}
+.tag.def{color:var(--accent)}
+.slide .cols{gap:16px}
+.cols>div{min-width:0}
+.code{font-size:12px;line-height:1.35;padding:5px 0;margin-bottom:6px}
+.code .ln span:last-child{white-space:pre-wrap;min-width:0}
+.code .no{width:30px;margin-right:10px}
+.code-title{font-size:12px;margin-bottom:2px}
+.cols .vars{margin-bottom:6px;gap:10px}
+.cols .vn{font-size:14px}.cols .vb{height:30px;font-size:14px}
+.cols .say{margin-top:6px;font-size:15px;min-height:56px;padding:8px 12px}
 </style>
 </head>
 <body>
 <div id="viewport"><div id="deck">
 
-<!-- ===== TITLE ===== -->
 <section class="slide" id="title">
   <div class="orb" style="width:380px;height:380px;background:#f9a8d4;right:-60px;top:-80px"></div>
-  <div class="orb" style="width:300px;height:300px;background:#7dd3fc;left:40%;bottom:-120px;animation-delay:-4s"></div>
   <div class="title-wrap">
-    <div class="kicker in">// TypeScript · Chợ Hồ Thị Kỷ · 6 đoạn code</div>
-    <h1 class="in">Đọc code game<br><span class="grad">từ dễ tới khó hơn một chút</span></h1>
-    <p class="in muted" style="font-size:23px;margin-top:20px;max-width:980px">Sáu đoạn code thật trong game, chạy từng dòng với số liệu cụ thể: màn hình dọc hay ngang, ai đứng trước, đồng hồ 07:00, ví tiền, điểm bó hoa và đồng hồ đếm ngược.</p>
+    <div class="kicker in">// File nào · Ai gọi · Tham số từ đâu</div>
+    <h1 class="in">Đọc code game<br><span class="grad">theo đường đi của tham số</span></h1>
+    <p class="in muted" style="font-size:23px;margin-top:20px;max-width:980px">Mỗi đoạn code có 3 thứ: nằm ở file và dòng nào, nơi nào gọi nó, và từng giá trị truyền vào được lấy từ đâu.</p>
     <p class="in" style="margin-top:36px;font-size:18px;color:#8a91b4">← → hoặc Space: từng bước · Shift+→: sang slide · F: toàn màn hình · A: hiện hết</p>
   </div>
 </section>
 
-<!-- ===== AGENDA ===== -->
 <section class="slide" id="agenda">
-  <div class="hdr in"><h2>Mục lục</h2><span class="muted" style="font-size:18px">· bấm vào mục để nhảy tới</span></div>
-  <div class="agenda in">
-    <div class="ag" tabindex="0" data-goto="is-portrait"><b>01</b>isPortrait: dọc hay ngang</div>
-    <div class="ag" tabindex="0" data-goto="depth"><b>02</b>depthForY: ai đứng trước</div>
-    <div class="ag" tabindex="0" data-goto="format-time"><b>03</b>formatTime: 420 → "07:00"</div>
-    <div class="ag" tabindex="0" data-goto="wallet"><b>04</b>Wallet: ví tiền người chơi</div>
-    <div class="ag" tabindex="0" data-goto="bouquet"><b>05</b>bouquetPoints: điểm bó hoa</div>
-    <div class="ag" tabindex="0" data-goto="timer"><b>06</b>SessionTimer.update: đếm ngược</div>
-    <div class="ag" tabindex="0" data-goto="tong-ket"><b>07</b>Tổng kết: những mẫu hay gặp</div>
+  <div class="hdr in"><h2>Bản đồ 6 đoạn code</h2><span class="muted" style="font-size:18px">· đường dẫn tính từ cho-ho-thi-ky-buoc3/src/</span></div>
+  <table class="in" style="font-size:17px"><tr><th>Hàm</th><th>Nằm ở file (trong src/) : dòng</th><th>Tham số</th><th>Giá trị đến từ đâu</th></tr><tr><td><code class="i">isPortrait</code></td><td>systems/Layout.ts : 5</td><td><code class="i">width, height</code></td><td>main.ts đặt khung game → MapScene đọc this.scale</td></tr><tr><td><code class="i">depthForY</code></td><td>entities/Player.ts : 6</td><td><code class="i">y</code></td><td>MatchCore.position() + nửa chiều cao nhân vật</td></tr><tr><td><code class="i">formatTime</code></td><td>systems/SessionTimer.ts : 72</td><td><code class="i">seconds</code></td><td>SessionTimer.remaining, qua MatchCore</td></tr><tr><td><code class="i">Wallet</code></td><td>systems/Economy.ts : 5</td><td><code class="i">startVND, priceVND, amountVND</code></td><td>roles.json, món đang mua, tiền khách trả</td></tr><tr><td><code class="i">bouquetPoints</code></td><td>systems/RoleScoring.ts : 6</td><td><code class="i">colorScore, range</code></td><td>bouquetColorScore() và scoring.json</td></tr><tr><td><code class="i">update</code></td><td>systems/SessionTimer.ts : 37</td><td><code class="i">deltaSeconds</code></td><td>Phaser (delta) hoặc máy chủ (dt)</td></tr></table>
+  <div class="agenda in" style="grid-template-columns:repeat(3,1fr);margin-top:20px">
+    <div class="ag" tabindex="0" data-goto="is-portrait"><b>01</b>isPortrait</div><div class="ag" tabindex="0" data-goto="depth"><b>02</b>depthForY</div><div class="ag" tabindex="0" data-goto="format-time"><b>03</b>formatTime</div><div class="ag" tabindex="0" data-goto="wallet"><b>04</b>Wallet</div><div class="ag" tabindex="0" data-goto="bouquet"><b>05</b>bouquetPoints</div><div class="ag" tabindex="0" data-goto="timer"><b>06</b>SessionTimer.update</div>
   </div>
-  <div class="note blue in" style="margin-top:20px">Cả sáu đoạn đều không dùng Phaser. Chúng chỉ nhận số và trả số, nên dễ đọc, dễ test và máy chủ chơi mạng dùng lại được.</div>
 </section>
 
-<!-- ===== 1. isPortrait ===== -->
 <section class="slide" id="is-portrait">
-  <div class="hdr in"><span class="qn">ĐOẠN 1</span><h2><code class="i" style="font-size:30px">isPortrait</code>: điện thoại cầm dọc hay ngang?</h2></div>
-  <div class="cols" style="grid-template-columns:1.1fr 1fr">
-    <div>
-      <div class="code-title in">src/systems/Layout.ts</div>
-      <div class="in">
-<script type="text/x-ts" id="c1">
+  <div class="hdr in"><span class="qn">ĐOẠN 1</span><h2><code class="i">isPortrait(width, height)</code></h2></div>
+  <div class="path in"><div class="node"><b>main.ts:22-23</b><span>đặt cỡ khung game</span></div><span class="arrow">→</span><div class="node"><b>MapScene.ts:236</b><span>đọc this.scale</span></div><span class="arrow">→</span><div class="node"><b>MapScene.ts:239</b><span>gọi isPortrait</span></div><span class="arrow">→</span><div class="node me"><b>Layout.ts:5</b><span>so sánh</span></div></div>
+  <div class="cols">
+    <div class="in"><div class="tag">NƠI GỌI (truyền giá trị vào)</div><div class="code-title">📄 cho-ho-thi-ky-buoc3/src/main.ts · dòng 22</div><script type="text/x-ts" id="m1" data-start="22">
+  width: portrait ? 720 : 1280,
+  height: portrait ? 1280 : 720,
+</script><div class="code-title">📄 cho-ho-thi-ky-buoc3/src/scenes/MapScene.ts · dòng 236</div><script type="text/x-ts" id="a1" data-start="236">
+const { width: sw, height: sh } = this.scale;
+const views = splitViewports(this.players.length, sw, sh);
+const hintLabels = strings.player.hints as Record<string, string>;
+const portrait = isPortrait(sw, sh);
+</script></div>
+    <div class="in"><div class="tag def">HÀM ĐƯỢC GỌI (nhận giá trị)</div><div class="code-title">📄 cho-ho-thi-ky-buoc3/src/systems/Layout.ts · dòng 5</div><script type="text/x-ts" id="d1" data-start="5">
 export function isPortrait(width: number, height: number): boolean {
   return height > width;
 }
-</script>
-      </div>
-      <div class="card in" style="margin-top:14px"><h3>Đọc từng chữ</h3>
-        <p><code class="i">export</code>: file khác được dùng hàm này.<br><code class="i">width: number</code>: tham số tên width, phải là số.<br><code class="i">: boolean</code>: hàm trả về đúng (<code class="i">true</code>) hoặc sai (<code class="i">false</code>).</p>
-      </div>
-    </div>
-    <div>
-      <div class="vars in">
-        <div class="var"><span class="vn">width</span><span class="vb" style="min-width:80px"><span id="p-w" data-v0="?">?</span></span></div>
-        <div class="var"><span class="vn">height</span><span class="vb" style="min-width:80px"><span id="p-h" data-v0="?">?</span></span></div>
-        <div class="var"><span class="vn">kết quả</span><span class="vb" style="min-width:90px"><span id="p-r" data-v0="?">?</span></span></div>
-      </div>
-      <div class="phonebox in"><div id="p-dev" class="scr" data-v0="">&nbsp;</div></div>
-      <div class="say">Bấm → để chạy từng bước.</div>
-      <i class="f" style="display:none" data-hl="c1:1" data-v="p-w:390;p-h:844" data-say="Điện thoại cầm dọc: rộng 390, cao 844 điểm ảnh. Hai số này được truyền vào hàm."></i>
-      <i class="f" style="display:none" data-hl="c1:2" data-v="p-r:true;p-dev:DỌC · khung 720×1280" data-say="So sánh 844 &gt; 390: đúng, nên trả về true. Game chọn khung dọc 720×1280."></i>
-      <i class="f" style="display:none" data-hl="c1:1" data-v="p-w:1280;p-h:720;p-r:?;p-dev:" data-say="Lần này là laptop: rộng 1280, cao 720."></i>
-      <i class="f" style="display:none" data-hl="c1:2" data-v="p-r:false;p-dev:NGANG · khung 1280×720" data-say="720 &gt; 1280: sai, trả về false. Game chọn khung ngang 1280×720 và chia màn hình theo cột."></i>
-    </div>
+</script><div class="vars in"><div class="var"><span class="vn">width</span><span class="vb"><span id="p-w" data-v0="?">?</span></span></div><div class="var"><span class="vn">height</span><span class="vb"><span id="p-h" data-v0="?">?</span></span></div><div class="var"><span class="vn">trả về</span><span class="vb"><span id="p-r" data-v0="?">?</span></span></div></div><div class="say">Bấm → để theo dõi giá trị đi từ đâu tới đâu.</div><i class="f" style="display:none" data-hl="m1:1-2" data-v="" data-say="Gốc của hai con số: main.ts tạo khung game 1280×720 (màn ngang) hoặc 720×1280 (cầm dọc). main.ts tự so window.innerHeight > window.innerWidth ở dòng 18, không gọi isPortrait."></i><i class="f" style="display:none" data-hl="a1:1" data-v="p-w:720;p-h:1280" data-say="MapScene lấy cỡ khung đó từ this.scale và đặt tên ngắn: sw (rộng), sh (cao). Ví dụ đang cầm dọc."></i><i class="f" style="display:none" data-hl="a1:4;d1:1" data-v="p-w:720;p-h:1280" data-say="Gọi isPortrait(sw, sh): sw đi vào width, sh đi vào height. Tên khác nhau không sao, ghép theo thứ tự."></i><i class="f" style="display:none" data-hl="d1:2;a1:4" data-v="p-r:true" data-say="1280 > 720 là true. Kết quả quay về biến portrait ở MapScene, dùng để vẽ vạch chia màn hình ngang hay dọc."></i><i class="f" style="display:none" data-hl="a1:2" data-v="" data-say="splitViewports (cũng ở Layout.ts) nhận sw, sh và bên trong, dòng 22, gọi isPortrait lần nữa để chia khung cho 2–3 người chơi."></i></div>
   </div>
 </section>
-
-<!-- ===== 2. depthForY ===== -->
 <section class="slide" id="depth">
-  <div class="hdr in"><span class="qn">ĐOẠN 2</span><h2><code class="i" style="font-size:30px">depthForY</code>: ai đứng trước thì vẽ đè lên</h2></div>
-  <div class="cols" style="grid-template-columns:1.1fr 1fr">
-    <div>
-      <div class="code-title in">src/entities/Player.ts</div>
-      <div class="in">
-<script type="text/x-ts" id="c2">
-// ai đứng thấp hơn (y lớn hơn) thì vẽ đè lên
+  <div class="hdr in"><span class="qn">ĐOẠN 2</span><h2><code class="i">depthForY(y)</code></h2></div>
+  <div class="path in"><div class="node"><b>MatchCore</b><span>giữ vị trí</span></div><span class="arrow">→</span><div class="node"><b>MapScene.ts:150</b><span>chép vào player</span></div><span class="arrow">→</span><div class="node"><b>Player.ts:182</b><span>tính feetY</span></div><span class="arrow">→</span><div class="node me"><b>Player.ts:6</b><span>ra độ sâu</span></div></div>
+  <div class="cols">
+    <div class="in"><div class="tag">NƠI GỌI (truyền giá trị vào)</div><div class="code-title">📄 cho-ho-thi-ky-buoc3/src/scenes/MapScene.ts · dòng 150</div><script type="text/x-ts" id="a2" data-start="150">
+p.position = this.core.position(p.id);
+p.syncView(this.core.lastMovement(p.id));
+</script><div class="code-title">📄 cho-ho-thi-ky-buoc3/src/entities/Player.ts · dòng 182</div><script type="text/x-ts" id="b2" data-start="182">
+const feetY = this.position.y + this.size.height / 2;
+</script><div class="code-title">📄 cho-ho-thi-ky-buoc3/src/entities/Player.ts · dòng 195</div><script type="text/x-ts" id="c2" data-start="195">
+this.sprite.setPosition(this.position.x, feetY).setFlipX(this.facingLeft).setDepth(depthForY(feetY));
+</script></div>
+    <div class="in"><div class="tag def">HÀM ĐƯỢC GỌI (nhận giá trị)</div><div class="code-title">📄 cho-ho-thi-ky-buoc3/src/entities/Player.ts · dòng 6</div><script type="text/x-ts" id="d2" data-start="6">
 export function depthForY(y: number): number {
   return 5 + y / 200;
 }
-</script>
-      </div>
-      <div class="stage in">
-        <div class="who a" id="d-a"><b>An</b><span>y = 300</span></div>
-        <div class="who b" id="d-b"><b>Bình</b><span>y = 500</span></div>
-        <div class="axis">y tăng dần ↓ (gần người xem hơn)</div>
-      </div>
-    </div>
-    <div>
-      <div class="vars in">
-        <div class="var"><span class="vn">depth An</span><span class="vb" style="min-width:80px"><span id="d-da" data-v0="?">?</span></span></div>
-        <div class="var"><span class="vn">depth Bình</span><span class="vb" style="min-width:80px"><span id="d-db" data-v0="?">?</span></span></div>
-      </div>
-      <div class="note in">Vì sao cộng 5? HUD (tiền, điểm, đồng hồ) có depth 100. Nhân vật bắt đầu từ 5 nên luôn nằm dưới HUD, không che mất chữ.</div>
-      <div class="say">Bấm → để chạy từng bước.</div>
-      <i class="f" style="display:none" data-hl="c2:2" data-say="Trong chợ, y là vị trí theo chiều dọc. y càng lớn thì nhân vật càng ở phía dưới, tức là gần người xem hơn."></i>
-      <i class="f" style="display:none" data-hl="c2:3" data-v="d-da:6.5" data-say="An đứng ở y = 300: 5 + 300 / 200 = 5 + 1,5 = 6,5."></i>
-      <i class="f" style="display:none" data-hl="c2:3" data-v="d-db:7.5" data-say="Bình đứng ở y = 500: 5 + 500 / 200 = 5 + 2,5 = 7,5."></i>
-      <i class="f" style="display:none" data-hl="" data-say="7,5 &gt; 6,5 nên Bình được vẽ sau, đè lên An. Nhìn như Bình đứng trước An, đúng với cảm giác chiều sâu."></i>
-    </div>
+</script><div class="vars in"><div class="var"><span class="vn">position.y</span><span class="vb"><span id="d-y" data-v0="?">?</span></span></div><div class="var"><span class="vn">feetY</span><span class="vb"><span id="d-f" data-v0="?">?</span></span></div><div class="var"><span class="vn">độ sâu</span><span class="vb"><span id="d-d" data-v0="?">?</span></span></div></div><div class="say">Bấm → để theo dõi giá trị đi từ đâu tới đâu.</div><i class="f" style="display:none" data-hl="a2:1" data-v="d-y:280" data-say="Vị trí thật do MatchCore giữ. Mỗi khung hình MapScene chép vào p.position. Ví dụ y = 280."></i><i class="f" style="display:none" data-hl="b2:1" data-v="d-f:300" data-say="Cộng nửa chiều cao để ra chỗ chân đứng. Ví dụ cao 40 thì feetY = 280 + 20 = 300."></i><i class="f" style="display:none" data-hl="c2:1;d2:1" data-v="d-f:300" data-say="syncView gọi depthForY(feetY): feetY đi vào tham số y."></i><i class="f" style="display:none" data-hl="d2:2;c2:1" data-v="d-d:6.5" data-say="5 + 300 / 200 = 6,5, đưa thẳng vào setDepth. Số lớn hơn được vẽ đè lên."></i><i class="f" style="display:none" data-hl="" data-v="" data-say="Quầy hàng (MapDrawing.ts:46-49) và NPC (NpcLayer.ts:185) cũng gọi hàm này. Lưu ý: khi màn 3D chạy được, MapScene.ts:312 ẩn các hình 2D này, thứ tự trước sau do Three.js lo."></i></div>
   </div>
 </section>
-
-<!-- ===== 3. formatTime ===== -->
 <section class="slide" id="format-time">
-  <div class="hdr in"><span class="qn">ĐOẠN 3</span><h2><code class="i" style="font-size:30px">formatTime</code>: đổi giây thành đồng hồ</h2></div>
-  <div class="cols" style="grid-template-columns:1.15fr 1fr">
-    <div class="in">
-      <div class="code-title">src/systems/SessionTimer.ts</div>
-<script type="text/x-ts" id="c3">
+  <div class="hdr in"><span class="qn">ĐOẠN 3</span><h2><code class="i">formatTime(seconds)</code></h2></div>
+  <div class="path in"><div class="node"><b>session.json</b><span>240 giây</span></div><span class="arrow">→</span><div class="node"><b>SessionTimer</b><span>remaining</span></div><span class="arrow">→</span><div class="node"><b>MatchCore.ts:280</b><span>remainingSeconds()</span></div><span class="arrow">→</span><div class="node"><b>MapScene.ts:392</b><span>gọi formatTime</span></div><span class="arrow">→</span><div class="node me"><b>SessionTimer.ts:72</b><span>ra chuỗi</span></div></div>
+  <div class="cols">
+    <div class="in"><div class="tag">NƠI GỌI (truyền giá trị vào)</div><div class="code-title">📄 cho-ho-thi-ky-buoc3/src/match/MatchCore.ts · dòng 280</div><script type="text/x-ts" id="m3" data-start="280">
+remainingSeconds(): number {
+  return this.timer.getRemainingSeconds();
+</script><div class="code-title">📄 cho-ho-thi-ky-buoc3/src/scenes/MapScene.ts · dòng 392</div><script type="text/x-ts" id="a3" data-start="392">
+this.timer.set(this.core.isEnded() ? hud.timeUp : formatTime(this.core.remainingSeconds()));
+</script></div>
+    <div class="in"><div class="tag def">HÀM ĐƯỢC GỌI (nhận giá trị)</div><div class="code-title">📄 cho-ho-thi-ky-buoc3/src/systems/SessionTimer.ts · dòng 72</div><script type="text/x-ts" id="d3" data-start="72">
 export function formatTime(seconds: number): string {
   const total = Math.ceil(Math.max(0, seconds));
   const minutes = Math.floor(total / 60);
   const secs = total % 60;
   return `${String(minutes).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
 }
-</script>
-      <table style="margin-top:14px;font-size:16px">
-        <tr><th>Hàm</th><th>Làm gì</th><th>Ví dụ</th></tr>
-        <tr><td><code class="i">Math.max(0, x)</code></td><td>Lấy số lớn hơn: âm thành 0</td><td>−5 → 0</td></tr>
-        <tr><td><code class="i">Math.ceil</code></td><td>Làm tròn lên</td><td>0,4 → 1</td></tr>
-        <tr><td><code class="i">Math.floor</code></td><td>Làm tròn xuống</td><td>1,25 → 1</td></tr>
-        <tr><td><code class="i">%</code></td><td>Lấy phần dư</td><td>75 % 60 = 15</td></tr>
-        <tr><td><code class="i">padStart(2,"0")</code></td><td>Thêm 0 cho đủ 2 chữ số</td><td>"7" → "07"</td></tr>
-      </table>
-    </div>
-    <div>
-      <div class="vars in">
-        <div class="var"><span class="vn">seconds</span><span class="vb" style="min-width:80px"><span id="t-s" data-v0="?">?</span></span></div>
-        <div class="var"><span class="vn">total</span><span class="vb" style="min-width:70px"><span id="t-t" data-v0="?">?</span></span></div>
-      </div>
-      <div class="vars in">
-        <div class="var"><span class="vn">minutes</span><span class="vb" style="min-width:70px"><span id="t-m" data-v0="?">?</span></span></div>
-        <div class="var"><span class="vn">secs</span><span class="vb" style="min-width:70px"><span id="t-x" data-v0="?">?</span></span></div>
-      </div>
-      <div class="clock in"><span id="t-out" data-v0="--:--">--:--</span></div>
-      <div class="say">Bấm → để chạy từng bước.</div>
-      <i class="f" style="display:none" data-hl="c3:1" data-v="t-s:75.4" data-say="Ví dụ: còn 75,4 giây. Số này được truyền vào tham số seconds."></i>
-      <i class="f" style="display:none" data-hl="c3:2" data-v="t-t:76" data-say="Math.max(0, 75,4) vẫn là 75,4. Math.ceil làm tròn lên thành 76. Làm tròn lên để khi còn 0,4 giây thì vẫn hiện 00:01, chưa báo hết giờ."></i>
-      <i class="f" style="display:none" data-hl="c3:3" data-v="t-m:1" data-say="76 / 60 = 1,27. Math.floor làm tròn xuống: 1 phút."></i>
-      <i class="f" style="display:none" data-hl="c3:4" data-v="t-x:16" data-say="76 % 60: chia 76 cho 60 được 1, dư 16. Vậy còn 16 giây lẻ."></i>
-      <i class="f" style="display:none" data-hl="c3:5" data-v="t-out:01:16" data-say="Ghép chuỗi: số 1 thêm 0 thành “01”, số 16 giữ nguyên. Kết quả “01:16” hiện trên HUD."></i>
-      <i class="f" style="display:none" data-hl="c3:2" data-v="t-s:-5;t-t:0;t-m:0;t-x:0;t-out:00:00" data-say="Trường hợp lạ: seconds = −5. Math.max đổi thành 0, nên đồng hồ hiện 00:00 chứ không hiện số âm."></i>
-    </div>
+</script><div class="vars in"><div class="var"><span class="vn">seconds</span><span class="vb"><span id="t-s" data-v0="?">?</span></span></div><div class="var"><span class="vn">total</span><span class="vb"><span id="t-t" data-v0="?">?</span></span></div><div class="var"><span class="vn">kết quả</span><span class="vb"><span id="t-o" data-v0="?">?</span></span></div></div><div class="say">Bấm → để theo dõi giá trị đi từ đâu tới đâu.</div><i class="f" style="display:none" data-hl="m3:1-2" data-v="t-s:75.4" data-say="remaining nằm trong SessionTimer, bắt đầu từ durationSeconds = 240 trong config/session.json và bị trừ dần (đoạn 6). Ví dụ còn 75,4."></i><i class="f" style="display:none" data-hl="a3:1;d3:1" data-v="t-s:75.4" data-say="HUD gọi formatTime(this.core.remainingSeconds()): kết quả của hàm trong ngoặc đi vào seconds."></i><i class="f" style="display:none" data-hl="d3:2" data-v="t-t:76" data-say="Chặn số âm rồi làm tròn lên: 76."></i><i class="f" style="display:none" data-hl="d3:3-5;a3:1" data-v="t-o:01:16" data-say="76 giây = 1 phút 16 giây. Chuỗi “01:16” quay về this.timer.set để hiện lên màn. (this.timer ở đây là ô chữ HUD, không phải đồng hồ.)"></i><i class="f" style="display:none" data-hl="" data-v="" data-say="Cũng được gọi ở NetMapScene.ts:249 (giá trị state.remaining từ máy chủ) và PlayerHud.ts:222 (giờ còn lại của sổ công thức)."></i></div>
   </div>
 </section>
-
-<!-- ===== 4. Wallet ===== -->
 <section class="slide" id="wallet">
-  <div class="hdr in"><span class="qn">ĐOẠN 4</span><h2><code class="i" style="font-size:30px">Wallet</code>: ví tiền của người chơi</h2></div>
-  <div class="cols" style="grid-template-columns:1.15fr 1fr">
-    <div class="in">
-      <div class="code-title">src/systems/Economy.ts (bỏ bớt dòng trống)</div>
-<script type="text/x-ts" id="c4">
-export class Wallet {
-  private balance: number;
-  constructor(startVND: number) {
-    if (!Number.isFinite(startVND) || startVND < 0) {
-      throw new Error(`startVND không hợp lệ: ${startVND}`);
-    }
-    this.balance = startVND;
+  <div class="hdr in"><span class="qn">ĐOẠN 4</span><h2><code class="i">Wallet</code>: tiền vào, tiền ra</h2></div>
+  <div class="path in"><div class="node"><b>config/roles.json</b><span>startMoneyVND</span></div><span class="arrow">→</span><div class="node"><b>Gameplay.ts:169</b><span>new Wallet</span></div><span class="arrow">→</span><div class="node"><b>Gameplay.ts</b><span>mua / bán</span></div><span class="arrow">→</span><div class="node me"><b>Economy.ts:5</b><span>ví</span></div></div>
+  <div class="cols">
+    <div class="in"><div class="tag">NƠI GỌI (truyền giá trị vào)</div><div class="code-title">📄 cho-ho-thi-ky-buoc3/src/systems/Gameplay.ts · dòng 164</div><script type="text/x-ts" id="a4" data-start="164">
+const roleCfg = rolesData.roles.find((r) => r.id === a.role)!;
+</script><div class="code-title">📄 cho-ho-thi-ky-buoc3/src/systems/Gameplay.ts · dòng 169</div><script type="text/x-ts" id="b4" data-start="169">
+  wallet: new Wallet(roleCfg.startMoneyVND),
+</script><div class="code-title">📄 cho-ho-thi-ky-buoc3/src/systems/Gameplay.ts · dòng 685</div><script type="text/x-ts" id="c4" data-start="685">
+p.wallet.earn(charged - overpaidVND);
+</script><div class="code-title">📄 cho-ho-thi-ky-buoc3/src/systems/Gameplay.ts · dòng 779</div><script type="text/x-ts" id="e4" data-start="779">
+if (!p.wallet.canAfford(offer)) return this.fail(p.id, G.notEnoughMoney);
+if (offer >= floor || d === 0) return this.completePurchase(p, item, offer);
+</script><div class="code-title">📄 cho-ho-thi-ky-buoc3/src/systems/Gameplay.ts · dòng 807</div><script type="text/x-ts" id="g4" data-start="807">
+p.wallet.spend(paid);
+</script></div>
+    <div class="in"><div class="tag def">HÀM ĐƯỢC GỌI (nhận giá trị)</div><div class="code-title">📄 cho-ho-thi-ky-buoc3/src/systems/Economy.ts · dòng 8</div><script type="text/x-ts" id="d4" data-start="8">
+constructor(startVND: number) {
+  if (!Number.isFinite(startVND) || startVND < 0) {
+    throw new Error(`startVND không hợp lệ: ${startVND}`);
   }
-  canAfford(priceVND: number): boolean {
-    return Number.isFinite(priceVND) && priceVND >= 0 && priceVND <= this.balance;
-  }
-  spend(priceVND: number): boolean {
-    if (!this.canAfford(priceVND)) return false;
-    this.balance -= priceVND;
-    return true;
-  }
-  earn(amountVND: number): void {
-    if (Number.isFinite(amountVND) && amountVND > 0) this.balance += amountVND;
-  }
+  this.balance = startVND;
 }
-</script>
-    </div>
-    <div>
-      <div class="vars in">
-        <div class="var"><span class="vn">balance</span><span class="vb" style="min-width:120px"><span id="w-b" data-v0="?">?</span></span></div>
-        <div class="var"><span class="vn">giá</span><span class="vb" style="min-width:100px"><span id="w-p" data-v0="–">–</span></span></div>
-        <div class="var"><span class="vn">trả về</span><span class="vb" style="min-width:80px"><span id="w-r" data-v0="–">–</span></span></div>
-      </div>
-      <div class="code-title in">Màn hình</div>
-      <div class="console in" style="min-height:150px;font-size:15px"><span class="f" data-hl="c4:3,7" data-v="w-b:50.000" data-say="new Wallet(50000): tạo ví, bắt đầu với 50.000đ. Dòng 4 kiểm tra số tiền ban đầu không âm, không phải chữ.">Ví mới: <span class="ty">50.000đ</span></span><span class="f" data-hl="c4:13-15" data-v="w-p:15.000;w-r:true;w-b:35.000" data-say="spend(15000) mua bánh tráng nướng. canAfford hỏi “15.000 ≤ 50.000?”: đủ. Trừ tiền còn 35.000đ, trả về true.">Mua bánh tráng nướng −15.000 → <span class="ok">35.000đ</span></span><span class="f" data-hl="c4:13" data-v="w-p:40.000;w-r:false" data-say="spend(40000) mua bó hoa lớn. 40.000 ≤ 35.000? Sai. Hàm thoát ngay ở dòng 13, không trừ đồng nào, trả về false. Game hiện thông báo không đủ tiền.">Mua bó hoa −40.000 → <span class="ty">không đủ tiền!</span></span><span class="f" data-hl="c4:17-18" data-v="w-p:+20.000;w-r:–;w-b:55.000" data-say="earn(20000): bán được hàng, cộng tiền lời. Ví còn 55.000đ.">Bán hoa +20.000 → <span class="ok">55.000đ</span></span><span class="f" data-hl="c4:18" data-v="w-p:−999" data-say="earn(−999): ai đó truyền số âm. Điều kiện amountVND &gt; 0 sai nên bỏ qua. Ví vẫn 55.000đ, không bị trừ lén.">Cộng −999 → <span class="ty">bị bỏ qua</span></span></div>
-      <div class="note blue in" style="font-size:16px"><code class="i">private balance</code>: chỉ ví tự đổi được số tiền. Code bên ngoài phải đi qua <code class="i">spend</code> hoặc <code class="i">earn</code>, nên không ai đặt tiền thành số âm được.</div>
-      <div class="say">Bấm → để chạy từng bước.</div>
-    </div>
+</script><div class="code-title">📄 cho-ho-thi-ky-buoc3/src/systems/Economy.ts · dòng 19</div><script type="text/x-ts" id="h4" data-start="19">
+canAfford(priceVND: number): boolean {
+  return Number.isFinite(priceVND) && priceVND >= 0 && priceVND <= this.balance;
+}
+spend(priceVND: number): boolean {
+  if (!this.canAfford(priceVND)) return false;
+  this.balance -= priceVND;
+  return true;
+}
+earn(amountVND: number): void {
+  if (Number.isFinite(amountVND) && amountVND > 0) this.balance += amountVND;
+}
+</script><div class="vars in"><div class="var"><span class="vn">tham số</span><span class="vb"><span id="w-p" data-v0="–">–</span></span></div><div class="var"><span class="vn">balance</span><span class="vb"><span id="w-b" data-v0="?">?</span></span></div></div><div class="say">Bấm → để theo dõi giá trị đi từ đâu tới đâu.</div><i class="f" style="display:none" data-hl="a4:1" data-v="" data-say="Tìm cấu hình đúng vai trong roles.json. Người đi dạo (explorer): startMoneyVND = 500000. Người bán hoa, bán đồ ăn: 0."></i><i class="f" style="display:none" data-hl="b4:1;d4:1,5" data-v="w-p:startVND 500000;w-b:500000" data-say="Số đó đi vào startVND của constructor, thành balance ban đầu. Ví dụ người đi dạo."></i><i class="f" style="display:none" data-hl="e4:1;h4:1-2" data-v="w-p:priceVND 18000" data-say="Trả giá: offer = giá món × (1 − mức giảm), làm tròn lên nghìn (dòng 775). offer đi vào priceVND. Ví dụ 18000: đủ tiền."></i><i class="f" style="display:none" data-hl="e4:2;g4:1;h4:4-7" data-v="w-p:priceVND 18000;w-b:482000" data-say="Người bán chịu giá: completePurchase(p, item, offer), offer đổi tên thành paid, rồi spend(paid). Còn 482000."></i><i class="f" style="display:none" data-hl="c4:1;h4:9-10" data-v="w-p:amountVND 30000;w-b:30000" data-say="Phía người bán (ví riêng, bắt đầu 0): charged là giá đã báo khách, overpaidVND là tiền thối dư. Ví dụ 35000 − 5000 = 30000 đi vào amountVND."></i></div>
   </div>
 </section>
-
-<!-- ===== 5. bouquetPoints ===== -->
 <section class="slide" id="bouquet">
-  <div class="hdr in"><span class="qn">ĐOẠN 5</span><h2><code class="i" style="font-size:30px">bouquetPoints</code>: chấm điểm bó hoa</h2></div>
-  <div class="cols" style="grid-template-columns:1.15fr 1fr">
-    <div>
-      <div class="code-title in">src/systems/RoleScoring.ts</div>
-      <div class="in">
-<script type="text/x-ts" id="c5">
+  <div class="hdr in"><span class="qn">ĐOẠN 5</span><h2><code class="i">bouquetPoints(colorScore, range)</code></h2></div>
+  <div class="path in"><div class="node"><b>Người chơi chọn hoa</b><span>picked</span></div><span class="arrow">→</span><div class="node"><b>ColorScore.ts</b><span>bouquetColorScore()</span></div><span class="arrow">→</span><div class="node"><b>Gameplay.ts:488</b><span>gọi bouquetPoints</span></div><span class="arrow">→</span><div class="node me"><b>RoleScoring.ts:6</b><span>ra điểm</span></div></div>
+  <div class="cols">
+    <div class="in"><div class="tag">NƠI GỌI (truyền giá trị vào)</div><div class="code-title">📄 cho-ho-thi-ky-buoc3/src/systems/Gameplay.ts · dòng 481</div><script type="text/x-ts" id="a5" data-start="481">
+for (const f of stock) options.push({ label: fmt(G.addFlower, { name: nameOf(f.id) }), run: () => (picked.push(f.id), menu()) });
+</script><div class="code-title">📄 cho-ho-thi-ky-buoc3/src/systems/Gameplay.ts · dòng 486</div><script type="text/x-ts" id="b5" data-start="486">
+const breakdown = bouquetColorScore(picked, order.flowers, flowersData.flowers, scoring.bouquet.color);
+const score = breakdown.total;
+const base = bouquetPoints(score, scoring.bouquet.colorScore0to100);
+</script><div class="code-title">📄 cho-ho-thi-ky-buoc3/src/config/scoring.json · dòng 19</div><script type="text/x-ts" id="c5" data-start="19">
+"colorScore0to100": {
+  "min": 5,
+  "max": 20
+}
+</script></div>
+    <div class="in"><div class="tag def">HÀM ĐƯỢC GỌI (nhận giá trị)</div><div class="code-title">📄 cho-ho-thi-ky-buoc3/src/systems/RoleScoring.ts · dòng 6</div><script type="text/x-ts" id="d5" data-start="6">
 export function bouquetPoints(colorScore: number, range: { min: number; max: number }): number {
   if (!Number.isFinite(colorScore)) return range.min;
   const t = Math.min(100, Math.max(0, colorScore)) / 100;
   return round1(range.min + (range.max - range.min) * t);
 }
-</script>
-      </div>
-      <div class="meter in"><div class="track"><div class="fill" id="b-fill" data-v0="0"></div></div><div class="ticks"><span>5 điểm</span><span>12,5</span><span>20 điểm</span></div></div>
-      <div class="note in" style="font-size:16px">range = { min: 5, max: 20 } lấy từ <code class="i">scoring.json</code>. Muốn bó hoa đáng giá hơn thì sửa JSON, không sửa hàm.</div>
-    </div>
-    <div>
-      <div class="vars in">
-        <div class="var"><span class="vn">colorScore</span><span class="vb" style="min-width:80px"><span id="b-c" data-v0="?">?</span></span></div>
-        <div class="var"><span class="vn">t</span><span class="vb" style="min-width:70px"><span id="b-t" data-v0="?">?</span></span></div>
-        <div class="var"><span class="vn">điểm</span><span class="vb" style="min-width:70px"><span id="b-p" data-v0="?">?</span></span></div>
-      </div>
-      <div class="say">Bấm → để chạy từng bước.</div>
-      <i class="f" style="display:none" data-hl="c5:1" data-v="b-c:70" data-say="Người chơi bó hoa phối màu khá đẹp, được điểm màu 70 trên 100."></i>
-      <i class="f" style="display:none" data-hl="c5:2" data-say="Kiểm tra colorScore có phải số hợp lệ không. Là số 70 nên đi tiếp."></i>
-      <i class="f" style="display:none" data-hl="c5:3" data-v="b-t:0.7" data-say="Kẹp vào khoảng 0 đến 100 (70 vẫn là 70), rồi chia 100: t = 0,7, tức là 70% quãng đường."></i>
-      <i class="f" style="display:none" data-hl="c5:4" data-v="b-p:15.5;b-fill:70" data-say="5 + (20 − 5) × 0,7 = 5 + 10,5 = 15,5 điểm. round1 làm tròn 1 chữ số thập phân."></i>
-      <i class="f" style="display:none" data-hl="c5:3-4" data-v="b-c:130;b-t:1;b-p:20;b-fill:100" data-say="Nếu lỗi nào đó cho điểm màu 130? Math.min(100, …) kẹp lại còn 100, nên t = 1 và chỉ được tối đa 20 điểm."></i>
-      <i class="f" style="display:none" data-hl="c5:2" data-v="b-c:NaN;b-t:–;b-p:5;b-fill:0" data-say="Nếu colorScore không phải số (NaN), dòng 2 trả ngay điểm thấp nhất là 5. Game không bị lỗi giữa chừng."></i>
-    </div>
+</script><div class="vars in"><div class="var"><span class="vn">colorScore</span><span class="vb"><span id="b-c" data-v0="?">?</span></span></div><div class="var"><span class="vn">range</span><span class="vb"><span id="b-g" data-v0="?">?</span></span></div><div class="var"><span class="vn">điểm</span><span class="vb"><span id="b-p" data-v0="?">?</span></span></div></div><div class="say">Bấm → để theo dõi giá trị đi từ đâu tới đâu.</div><i class="f" style="display:none" data-hl="a5:1" data-v="" data-say="Mỗi lần người chơi bấm thêm một bông, id hoa được đưa vào mảng picked."></i><i class="f" style="display:none" data-hl="b5:1" data-v="" data-say="Bấm xong: bouquetColorScore so picked với order.flowers (bó khách đặt, lấy ngẫu nhiên từ flowers.json) và chấm màu."></i><i class="f" style="display:none" data-hl="b5:2" data-v="b-c:70" data-say="Lấy tổng điểm màu ra biến score. Ví dụ 70."></i><i class="f" style="display:none" data-hl="b5:3;c5:1-4;d5:1" data-v="b-c:70;b-g:{min 5, max 20}" data-say="score đi vào colorScore. Khối colorScore0to100 trong scoring.json đi vào range."></i><i class="f" style="display:none" data-hl="d5:2-4;b5:3" data-v="b-p:15.5" data-say="t = 0,7 nên 5 + 15 × 0,7 = 15,5. Kết quả về biến base, dòng 492 nhân hệ số mult rồi cộng cho người chơi khi bán."></i></div>
   </div>
 </section>
-
-<!-- ===== 6. SessionTimer.update ===== -->
 <section class="slide" id="timer">
-  <div class="hdr in"><span class="qn">ĐOẠN 6</span><h2><code class="i" style="font-size:30px">SessionTimer.update</code>: đếm ngược từng khung hình</h2></div>
-  <div class="cols" style="grid-template-columns:1.15fr 1fr">
-    <div class="in">
-      <div class="code-title">src/systems/SessionTimer.ts</div>
-<script type="text/x-ts" id="c6">
+  <div class="hdr in"><span class="qn">ĐOẠN 6</span><h2><code class="i">SessionTimer.update(deltaSeconds)</code></h2></div>
+  <div class="path in"><div class="node"><b>Phaser</b><span>delta (mili giây)</span></div><span class="arrow">→</span><div class="node"><b>MapScene.ts:124</b><span>÷ 1000</span></div><span class="arrow">→</span><div class="node"><b>MapScene.ts:147</b><span>core.step</span></div><span class="arrow">→</span><div class="node"><b>MatchCore.ts:154</b><span>timer.update</span></div><span class="arrow">→</span><div class="node me"><b>SessionTimer.ts:37</b><span>trừ giờ</span></div></div>
+  <div class="cols">
+    <div class="in"><div class="tag">NƠI GỌI (truyền giá trị vào)</div><div class="code-title">📄 cho-ho-thi-ky-buoc3/src/scenes/MapScene.ts · dòng 122</div><script type="text/x-ts" id="a6" data-start="122">
+update(_time: number, delta: number): void {
+  if (this.pauseKey && Phaser.Input.Keyboard.JustDown(this.pauseKey)) this.togglePause();
+  const deltaSeconds = delta / 1000;
+</script><div class="code-title">📄 cho-ho-thi-ky-buoc3/src/scenes/MapScene.ts · dòng 147</div><script type="text/x-ts" id="b6" data-start="147">
+this.core.step(deltaSeconds);
+</script><div class="code-title">📄 cho-ho-thi-ky-buoc3/src/match/MatchCore.ts · dòng 94</div><script type="text/x-ts" id="c6" data-start="94">
+this.timer = new SessionTimer(sessionConfig.durationSeconds, () => this.end("time"));
+this.timer.start();
+</script><div class="code-title">📄 cho-ho-thi-ky-buoc3/src/match/MatchCore.ts · dòng 152</div><script type="text/x-ts" id="e6" data-start="152">
+step(deltaSeconds: number): void {
+  if (this.endedBy || !(deltaSeconds > 0) || !Number.isFinite(deltaSeconds)) return;
+  this.timer.update(deltaSeconds);
+</script></div>
+    <div class="in"><div class="tag def">HÀM ĐƯỢC GỌI (nhận giá trị)</div><div class="code-title">📄 cho-ho-thi-ky-buoc3/src/systems/SessionTimer.ts · dòng 37</div><script type="text/x-ts" id="d6" data-start="37">
 update(deltaSeconds: number): void {
   if (!this.running || this.expired) {
     return;
   }
+  // delta âm hoặc không hợp lệ thì bỏ qua, tránh làm đồng hồ chạy ngược
   if (!Number.isFinite(deltaSeconds) || deltaSeconds <= 0) {
     return;
   }
@@ -370,44 +324,18 @@ update(deltaSeconds: number): void {
     this.onExpire?.();
   }
 }
-</script>
-    </div>
-    <div>
-      <div class="vars in">
-        <div class="var"><span class="vn">running</span><span class="vb" style="min-width:80px"><span id="s-r" data-v0="true">true</span></span></div>
-        <div class="var"><span class="vn">expired</span><span class="vb" style="min-width:80px"><span id="s-e" data-v0="false">false</span></span></div>
-      </div>
-      <div class="vars in">
-        <div class="var"><span class="vn">delta</span><span class="vb" style="min-width:90px"><span id="s-d" data-v0="–">–</span></span></div>
-        <div class="var"><span class="vn">remaining</span><span class="vb" style="min-width:100px"><span id="s-m" data-v0="0.030">0.030</span></span></div>
-      </div>
-      <div class="clock in"><span id="s-c" data-v0="00:01">00:01</span></div>
-      <div class="say">Bấm → để chạy từng bước.</div>
-      <i class="f" style="display:none" data-hl="c6:1" data-v="s-d:0.016" data-say="Cuối phiên chơi, chỉ còn 0,03 giây. Phaser gọi update với delta 0,016 giây (một khung hình ở 60 hình/giây)."></i>
-      <i class="f" style="display:none" data-hl="c6:2-4" data-say="Đồng hồ đang chạy và chưa hết giờ, nên không thoát. (Lúc bấm P tạm dừng, running = false và hàm thoát ngay ở đây.)"></i>
-      <i class="f" style="display:none" data-hl="c6:5-7" data-say="delta là số dương hợp lệ. Nếu delta âm thì đồng hồ sẽ chạy ngược, nên phải chặn."></i>
-      <i class="f" style="display:none" data-hl="c6:8" data-v="s-m:0.014" data-say="0,030 − 0,016 = 0,014 giây. Còn lớn hơn 0 nên chưa hết giờ. formatTime làm tròn lên vẫn hiện 00:01."></i>
-      <i class="f" style="display:none" data-hl="c6:1" data-v="s-d:0.016" data-say="Khung hình kế tiếp, update được gọi lại với delta 0,016."></i>
-      <i class="f" style="display:none" data-hl="c6:8" data-v="s-m:0;s-c:00:00" data-say="0,014 − 0,016 = −0,002. Math.max(0, …) kẹp về 0, không để thời gian âm."></i>
-      <i class="f" style="display:none" data-hl="c6:9-11" data-v="s-r:false;s-e:true" data-say="remaining bằng 0: đánh dấu đã hết giờ và dừng đồng hồ."></i>
-      <i class="f" style="display:none" data-hl="c6:12" data-say="Gọi onExpire đúng một lần. MapScene nhận tín hiệu này và chuyển sang ResultScene để hiện bảng xếp hạng."></i>
-      <i class="f" style="display:none" data-hl="c6:2-3" data-say="Các khung hình sau đó: expired = true nên thoát ngay ở dòng 2. onExpire không bị gọi lần hai."></i>
-    </div>
+</script><div class="vars in"><div class="var"><span class="vn">delta</span><span class="vb"><span id="s-d" data-v0="–">–</span></span></div><div class="var"><span class="vn">deltaSeconds</span><span class="vb"><span id="s-s" data-v0="–">–</span></span></div><div class="var"><span class="vn">remaining</span><span class="vb"><span id="s-r" data-v0="?">?</span></span></div></div><div class="say">Bấm → để theo dõi giá trị đi từ đâu tới đâu.</div><i class="f" style="display:none" data-hl="c6:1-2" data-v="s-r:240" data-say="Lúc tạo trận: durationSeconds = 240 (session.json), onExpire = hàm gọi this.end(&quot;time&quot;). start() đặt running = true."></i><i class="f" style="display:none" data-hl="a6:1" data-v="s-d:16 ms" data-say="Mỗi khung hình Phaser tự gọi update và đưa vào delta: số mili giây từ khung trước."></i><i class="f" style="display:none" data-hl="a6:3" data-v="s-s:0.016" data-say="Đổi ra giây."></i><i class="f" style="display:none" data-hl="b6:1;e6:1-3" data-v="s-s:0.016" data-say="Đi tiếp qua core.step vào MatchCore, kiểm tra hợp lệ rồi chuyển cho timer.update."></i><i class="f" style="display:none" data-hl="d6:1-9" data-v="s-r:239.984" data-say="remaining = 240 − 0,016 = 239,984."></i><i class="f" style="display:none" data-hl="d6:10-13;c6:1" data-v="s-r:0" data-say="Khi remaining về 0: onExpire chạy, tức là this.end(&quot;time&quot;) trong MatchCore kết thúc trận."></i><i class="f" style="display:none" data-hl="e6:1" data-v="" data-say="Chơi qua mạng thì nơi gọi step là máy chủ: server/modules/choHoThiKy.ts:61, this.core?.step(dt)."></i></div>
   </div>
 </section>
-
-<!-- ===== TỔNG KẾT ===== -->
 <section class="slide" id="tong-ket">
-  <div class="hdr in"><span class="qn">TỔNG KẾT</span><h2>Những mẫu code lặp đi lặp lại</h2></div>
-  <div class="cols4 in" style="grid-template-columns:repeat(3,1fr)">
-    <div class="card"><h3>Kiểm tra đầu vào trước</h3><p>Wallet, bouquetPoints, update đều chặn số âm hoặc NaN ngay dòng đầu. Dữ liệu sai không đi sâu vào game được.</p></div>
-    <div class="card"><h3>Kẹp giá trị</h3><p><code class="i">Math.max(0, …)</code> và <code class="i">Math.min(100, …)</code> giữ số trong khoảng cho phép: thời gian không âm, điểm không vượt trần.</p></div>
-    <div class="card"><h3>Thoát sớm bằng return</h3><p>Không thỏa điều kiện thì <code class="i">return</code> luôn, phần còn lại của hàm khỏi phải lồng trong if.</p></div>
-    <div class="card good"><h3>Số liệu nằm ngoài code</h3><p>5 và 20 điểm, 420 giây đều lấy từ file JSON. Chỉnh game mà không sửa hàm.</p></div>
-    <div class="card good"><h3>Không import Phaser</h3><p>Hàm chỉ nhận số và trả số. Vitest gọi thẳng để kiểm tra, máy chủ dùng lại được.</p></div>
-    <div class="card good"><h3>private</h3><p>Ví và đồng hồ giữ số liệu bên trong. Bên ngoài chỉ đổi được qua hàm đã kiểm tra.</p></div>
+  <div class="hdr in"><span class="qn">TỔNG KẾT</span><h2>Tham số đến từ 4 loại nguồn</h2></div>
+  <div class="cols">
+    <div class="card in"><h3>File JSON trong config/</h3><p>durationSeconds, startMoneyVND, range. Muốn đổi thì sửa số, không sửa hàm.</p></div>
+    <div class="card in"><h3>Thư viện Phaser</h3><p>delta của mỗi khung hình, this.scale của khung game.</p></div>
+    <div class="card in"><h3>Trạng thái trận đấu</h3><p>Vị trí người chơi, thời gian còn lại, do MatchCore giữ.</p></div>
+    <div class="card in"><h3>Thao tác người chơi</h3><p>Hoa đã chọn, mức giá trả, tiền thối.</p></div>
   </div>
-  <div class="note blue in">Muốn tự thử: mở terminal trong thư mục <code class="i">cho-ho-thi-ky-buoc3</code>, chạy <code class="i">npm test</code>. File <code class="i">tests/SessionTimer.test.ts</code> kiểm tra đúng mấy trường hợp ở đoạn 3 và đoạn 6.</div>
+  <div class="note blue in">Cách tự truy trong VS Code: bấm chuột phải vào tên hàm → <b>Find All References</b> (Shift+Alt+F12) để thấy mọi nơi gọi nó. Số dòng trong animation đúng tại thời điểm tạo, code sửa thì số dòng có thể lệch.</div>
 </section>
 
 </div></div>
@@ -447,7 +375,7 @@ update(deltaSeconds: number): void {
     const div=document.createElement("div");
     div.className="code";
     if(sc.id) div.id=sc.id;
-    div.innerHTML=lines.map((l,i)=>'<div class="ln"><span class="no">'+(i+1)+'</span><span>'+(fn(l)||" ")+'</span></div>').join("");
+    div.innerHTML=lines.map((l,i)=>'<div class="ln"><span class="no">'+(i+Number(sc.dataset.start||1))+'</span><span>'+(fn(l)||" ")+'</span></div>').join("");
     sc.replaceWith(div);
   });
 

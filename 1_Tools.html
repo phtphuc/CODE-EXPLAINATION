@@ -188,7 +188,7 @@ export class SessionTimer {
   }
 }
 </script>
-      <div class="console" style="margin-top:10px;min-height:70px"><span class="f" data-hl="cl:5" data-v="l-type:number;l-err:new SessionTimer(&quot;7 phút&quot;)" data-say="Thử gọi new SessionTimer(&quot;7 phút&quot;): truyền chữ vào chỗ cần số. TypeScript báo lỗi đỏ ngay trong trình soạn thảo, chưa cần chạy game."><span class="ty">✗ lỗi:</span> "7 phút" không phải kiểu number</span></div>
+      <div class="console" style="margin-top:10px;min-height:70px"><span class="f" data-hl="cl:5" data-v="l-type:number;l-err:new SessionTimer(&quot;4 phút&quot;)" data-say="Thử gọi new SessionTimer(&quot;4 phút&quot;): truyền chữ vào chỗ cần số. TypeScript báo lỗi đỏ ngay trong trình soạn thảo, chưa cần chạy game."><span class="ty">✗ lỗi:</span> "4 phút" không phải kiểu number</span></div>
     </div>
     <div>
       <div class="vars in">
@@ -348,7 +348,7 @@ const game = new Phaser.Game({
       <i class="f" style="display:none" data-hl="cp:12" data-v="p-scene:IntroScene" data-say="Nạp xong thì sang IntroScene: màn mở đầu của chợ."></i>
       <i class="f" style="display:none" data-hl="cp:12" data-v="p-scene:RoleScene" data-say="RoleScene: mỗi người chơi được chia vai (người bán hoa, người mua đồ ăn…)."></i>
       <i class="f" style="display:none" data-hl="cp:13" data-v="p-scene:TutorialScene" data-say="TutorialScene: hướng dẫn phím bấm trước khi vào chợ."></i>
-      <i class="f" style="display:none" data-hl="cp:13" data-v="p-scene:MapScene" data-say="MapScene: màn chính, 7 phút trong chợ. Đây là nơi vòng lặp game chạy (slide sau)."></i>
+      <i class="f" style="display:none" data-hl="cp:13" data-v="p-scene:MapScene" data-say="MapScene: màn chính, 4 phút trong chợ. Đây là nơi vòng lặp game chạy (slide sau)."></i>
       <i class="f" style="display:none" data-hl="cp:13" data-v="p-scene:ResultScene" data-say="Hết giờ thì sang ResultScene: bảng xếp hạng và điểm từng người."></i>
       <i class="f" style="display:none" data-hl="cp:14" data-v="p-scene:NetMapScene" data-say="Hai màn Net… dùng khi mỗi người chơi trên một điện thoại riêng, qua máy chủ."></i>
     </div>
@@ -390,7 +390,7 @@ update(_time: number, delta: number): void {
       </div>
       <div class="vars in">
         <div class="var"><span class="vn">phím</span><span class="vb" style="min-width:90px"><span id="u-key" data-v0="–">–</span></span></div>
-        <div class="var"><span class="vn">còn lại</span><span class="vb" style="min-width:90px"><span id="u-time" data-v0="07:00">07:00</span></span></div>
+        <div class="var"><span class="vn">còn lại</span><span class="vb" style="min-width:90px"><span id="u-time" data-v0="04:00">04:00</span></span></div>
       </div>
       <div class="say">Bấm → để chạy từng bước.</div>
       <i class="f" style="display:none" data-hl="cu:1-2" data-say="create() chạy đúng một lần khi vào chợ. drawMarket xếp các quầy theo seed, cùng seed thì chợ giống hệt nhau."></i>
@@ -398,9 +398,9 @@ update(_time: number, delta: number): void {
       <i class="f" style="display:none" data-hl="cu:9-10" data-v="u-frame:1;u-dt:0.016 s" data-say="Từ giờ Phaser gọi update() khoảng 60 lần mỗi giây. delta là thời gian từ khung trước, ~16 mili giây."></i>
       <i class="f" style="display:none" data-hl="cu:11-13" data-v="u-key:→" data-say="Đọc phím của từng người chơi: đang giữ mũi tên phải, báo hướng đi cho MatchCore."></i>
       <i class="f" style="display:none" data-hl="cu:14" data-v="u-key:Space" data-say="Vừa bấm nút hành động: gửi lệnh “action” (mua món, trả giá, nói chuyện với NPC tùy chỗ đang đứng)."></i>
-      <i class="f" style="display:none" data-hl="cu:16" data-v="u-time:06:59" data-say="MatchCore bước tới một chút: di chuyển người chơi và NPC, trừ đồng hồ, cộng điểm nếu có."></i>
+      <i class="f" style="display:none" data-hl="cu:16" data-v="u-time:03:59" data-say="MatchCore bước tới một chút: di chuyển người chơi và NPC, trừ đồng hồ, cộng điểm nếu có."></i>
       <i class="f" style="display:none" data-hl="cu:17-18" data-say="Vẽ lại cảnh 3D theo vị trí mới và cập nhật HUD. Hết một khung hình."></i>
-      <i class="f" style="display:none" data-hl="cu:9-18" data-v="u-frame:25.200;u-time:00:00" data-say="Lặp lại 60 lần/giây × 420 giây ≈ 25.200 khung hình cho một phiên 7 phút. Hết giờ thì sang ResultScene."></i>
+      <i class="f" style="display:none" data-hl="cu:9-18" data-v="u-frame:14.400;u-time:00:00" data-say="Lặp lại 60 lần/giây × 240 giây ≈ 14.400 khung hình cho một phiên 4 phút. Hết giờ thì sang ResultScene."></i>
     </div>
   </div>
 </section>
@@ -440,7 +440,7 @@ const DUSK_SKY = 0x2a3048;  // màu trời chạng vạng
       <div class="code-title">src/config/session.json</div>
 <script type="text/x-ts" id="cj">
 {
-  "durationSeconds": 420,
+  "durationSeconds": 240,
   "playerCountMin": 1,
   "playerCountMax": 4,
   "maxScorePerPlayer": 400,
@@ -448,7 +448,7 @@ const DUSK_SKY = 0x2a3048;  // màu trời chạng vạng
   "allowSharedZones": true
 }
 </script>
-      <div class="note in">Muốn phiên chơi 5 phút: đổi <code class="i">420</code> thành <code class="i">300</code>, lưu file. Vite tải lại, xong.</div>
+      <div class="note in">Muốn phiên chơi 5 phút: đổi <code class="i">240</code> thành <code class="i">300</code>, lưu file. Vite tải lại, xong.</div>
     </div>
     <div>
       <div class="vars in">
@@ -465,7 +465,7 @@ const DUSK_SKY = 0x2a3048;  // màu trời chạng vạng
         <tr><td><code class="i">strings.vi.json</code></td><td>Mọi chữ tiếng Việt hiện trên màn</td></tr>
       </table>
       <div class="say">Bấm → để chạy từng bước.</div>
-      <i class="f" style="display:none" data-hl="cj:2" data-v="j-t:07:00" data-say="420 giây = 7 phút mỗi phiên. SessionTimer đọc số này, không ghi cứng trong code."></i>
+      <i class="f" style="display:none" data-hl="cj:2" data-v="j-t:04:00" data-say="240 giây = 4 phút mỗi phiên. SessionTimer đọc số này, không ghi cứng trong code."></i>
       <i class="f" style="display:none" data-hl="cj:3-4" data-v="j-p:1 – 4" data-say="Từ 1 đến 4 người chơi. Màn chơi tự chia màn hình theo số người."></i>
       <i class="f" style="display:none" data-hl="cj:5-6" data-v="j-s:400" data-say="Mỗi người tối đa 400 điểm, xếp hạng từng cá nhân."></i>
       <i class="f" style="display:none" data-hl="" data-say="Có test kiểm tra các file JSON (Data.test.ts): gõ thiếu dấu phẩy hay ghi giá âm là test báo đỏ ngay."></i>
