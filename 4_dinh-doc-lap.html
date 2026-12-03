@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đọc code game Dinh Độc Lập</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lớp học đọc code, vui mà rõ. IDEA: theo mẫu "Đọc code game Chợ Hồ Thị Kỷ".
+   PICTURE: code thật bên trái, biến và lời giải thích bên phải. COLOUR/TYPE: như mẫu, đổi màu nhấn theo từng game.
+   LAYOUT: khung 1280×720 co giãn theo màn hình. */
+:root{--bg:#fff;--line:#ece8f7;--text:#1e1b3a;--muted:#64607d;--accent:#7c3aed;--code:#fcfbff;
+  --k:#d6336c;--t:#7c3aed;--s:#059669;--n:#ea580c;--c:#9ca3b8;--p:#db2777;--fn:#0284c7;--sa1:#7c3aed;--sa2:#ec4899;
+  --mono:"JetBrains Mono","Cascadia Code",Consolas,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:linear-gradient(135deg,#f3eeff,#e8f8ff 50%,#fff1f7);color:var(--text);font-family:"Be Vietnam Pro",system-ui,sans-serif;overflow:hidden}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#deck{width:1280px;height:720px;position:relative;transform-origin:center;flex:none}
+.slide{position:absolute;inset:0;padding:30px 44px 40px;border-radius:16px;overflow:hidden;box-shadow:0 18px 50px rgba(124,58,237,.14);
+  background:radial-gradient(520px 380px at 100% 0%,#ffe1f0 0%,transparent 70%),radial-gradient(600px 420px at 0% 100%,#d9f6ff 0%,transparent 70%),var(--bg);
+  opacity:0;transform:translateX(60px) scale(.98);pointer-events:none;transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.slide.past{transform:translateX(-60px) scale(.98)}
+.slide.active{opacity:1;transform:none;pointer-events:auto}
+.slide.active .in{animation:rise .6s both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.slide::after{content:"";position:absolute;left:0;top:0;width:8px;height:100%;background:linear-gradient(180deg,var(--sa1),var(--sa2))}
+.hdr{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.qn{font-weight:800;font-size:17px;letter-spacing:.06em;color:#fff;background:linear-gradient(135deg,var(--sa1),var(--sa2));box-shadow:0 6px 16px -6px var(--sa1);padding:6px 16px;border-radius:999px;white-space:nowrap}
+h1{font-size:60px;line-height:1.1;font-weight:800;text-wrap:balance}
+h2{font-size:32px;line-height:1.2;font-weight:800}
+h3{font-size:21px;font-weight:700;margin-bottom:6px;color:var(--accent)}
+p,li{font-size:20px;line-height:1.45}
+.muted{color:var(--muted)}
+.grad{background:linear-gradient(90deg,var(--sa1),var(--sa2) 60%,#f97316);-webkit-background-clip:text;background-clip:text;color:transparent}
+code.i{font-family:var(--mono);font-size:.88em;background:#fdf0f7;border:1px solid #f9d3e6;padding:0 6px;border-radius:6px;color:#be185d}
+h2 code.i{font-size:28px}
+.cols{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:start}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:0 8px 24px -12px rgba(124,58,237,.25);border-top:5px solid var(--sa1);margin-bottom:12px}
+.card.good{border-top-color:#10b981;background:linear-gradient(180deg,#ecfdf5,#fff)}
+.card p{font-size:16px}
+.note{margin-top:12px;padding:10px 16px;border-left:5px solid #f59e0b;background:linear-gradient(90deg,#fff7e0,#fffdf6);border-radius:8px;font-size:16px;line-height:1.4}
+.note.blue{border-color:#8b5cf6;background:linear-gradient(90deg,#f3edff,#fbf9ff)}
+.code{font-family:var(--mono);font-size:13.5px;line-height:1.45;background:var(--code);border:1px solid var(--line);border-radius:12px;padding:10px 0;overflow:hidden}
+.code .ln{padding:0 14px 0 8px;white-space:pre;transition:background .4s,box-shadow .4s;display:flex}
+.code .no{color:#c9c3e0;width:24px;flex:none;text-align:right;margin-right:12px;user-select:none}
+.k{color:var(--k);font-weight:600}.t{color:var(--t);font-weight:600}.s{color:var(--s)}.n{color:var(--n)}.c{color:var(--c);font-style:italic}.p{color:var(--p)}.fn{color:var(--fn)}
+.code .ln.cur{background:rgba(245,158,11,.2);box-shadow:inset 5px 0 #f59e0b}
+.code-title{font-family:var(--mono);font-size:14px;color:var(--muted);margin:0 0 5px 4px;font-weight:600}
+.f{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.f.on{opacity:1;transform:none}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:16px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+th,td{padding:6px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.35}
+th{background:linear-gradient(90deg,#f1eaff,#e6f8fd);font-weight:700}
+tr:last-child td{border-bottom:none}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+.console{font-family:var(--mono);font-size:15px;line-height:1.5;background:linear-gradient(135deg,#1e1b3a,#2a1f4d);border-radius:12px;padding:10px 16px;color:#e6f0ff;white-space:pre;min-height:60px}
+.console::before{content:"● ● ●";display:block;color:#f472b6;font-size:11px;letter-spacing:3px;margin-bottom:4px}
+.console .ty{color:#fbbf24;font-weight:600}
+.console .ok{color:#34d399;font-weight:600}
+.console .f{display:block;transform:none}
+.vars{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.var{display:flex;align-items:center;gap:8px}
+.vn{font-family:var(--mono);font-size:16px;color:var(--t);font-weight:600}
+.vb{display:inline-flex;align-items:center;justify-content:center;min-width:56px;height:38px;padding:0 10px;border-radius:10px;background:#fff;border:2px solid #c4b5fd;font-family:var(--mono);font-size:16px;font-weight:700;white-space:nowrap}
+.say{margin-top:12px;padding:10px 16px;border-radius:12px;background:linear-gradient(135deg,#1e1b3a,#2a1f4d);color:#fff;font-size:17px;line-height:1.4;min-height:62px}
+.say::before{content:"▶ ";color:#fbbf24}
+.pop{animation:pop .45s}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.25)}100%{transform:none;opacity:1}}
+.title-wrap{height:100%;display:flex;flex-direction:column;justify-content:center}
+.kicker{font-family:var(--mono);color:#db2777;font-size:22px;margin-bottom:18px;font-weight:600}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;animation:float 9s ease-in-out infinite}
+@keyframes float{50%{transform:translate(30px,-25px)}}
+.agenda{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.ag{background:#fff;border:1px solid var(--line);border-left:5px solid var(--sa1);border-radius:12px;padding:9px 14px;cursor:pointer;transition:all .2s;font-size:18px}
+.ag:hover,.ag:focus-visible{border-color:var(--sa2);transform:translateY(-3px);box-shadow:0 10px 24px -10px rgba(236,72,153,.45);outline:none}
+.ag b{color:#db2777;margin-right:6px;font-family:var(--mono)}
+.stage{position:relative;height:230px;margin-top:10px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#fdf4ff,#e6f8fd);overflow:hidden}
+.gframe{position:absolute;border:4px solid #f59e0b;border-radius:6px;background:rgba(251,191,36,.12)}
+.pond{position:absolute;border-radius:50%;background:radial-gradient(#7dd3fc,#38bdf8);border:3px solid #0284c7}
+.dot{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 10px -4px #1e1b3a;transition:left .6s ease,top .6s ease}
+.lbl{position:absolute;font-size:13px;font-weight:700;transform:translate(14px,-8px);white-space:nowrap}
+.axis{position:absolute;left:12px;bottom:8px;font-size:13px;color:var(--muted)}
+.clock{font-family:var(--mono);font-size:56px;font-weight:700;text-align:center;padding:8px;border-radius:14px;background:linear-gradient(135deg,#1e1b3a,#2a1f4d);color:#fbbf24;margin-top:6px;font-variant-numeric:tabular-nums}
+.meter{margin-top:12px}
+.track{height:26px;border-radius:13px;background:#efeaff;overflow:hidden}
+.fill{height:100%;width:0;font-size:0;background:linear-gradient(90deg,var(--sa1),var(--sa2));transition:width .6s ease}
+.ticks{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-top:4px;font-family:var(--mono)}
+#bar{position:fixed;left:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--sa1),var(--sa2),#f97316);transition:width .4s;z-index:5}
+#nav{position:fixed;right:16px;bottom:12px;display:flex;gap:8px;align-items:center;z-index:5;font-family:var(--mono);font-size:14px;color:var(--muted)}
+#nav button{background:#fff;color:var(--text);border:1px solid var(--line);border-radius:8px;width:44px;height:36px;cursor:pointer;font-size:16px}
+#nav button:focus-visible{outline:3px solid var(--sa1)}
+#hint{position:fixed;left:16px;bottom:12px;font-size:13px;color:#8a91b4;z-index:5}
+@media (max-width:700px){#hint{display:none}}
+@media (prefers-reduced-motion:reduce){.slide,.f,.fill{transition:none}.slide.active .in,.pop,.orb{animation:none}}
+</style>
+</head><body>
+<div id="viewport"><div id="deck">
+<style>:root{--sa1:#b91c1c;--sa2:#f59e0b;--accent:#b91c1c;--t:#b45309}</style>
+
+<!-- ===== TITLE ===== -->
+<section class="slide" id="title">
+  <div class="orb" style="width:380px;height:380px;background:#fca5a5;right:-60px;top:-80px"></div>
+  <div class="orb" style="width:300px;height:300px;background:#fde68a;left:40%;bottom:-120px;animation-delay:-4s"></div>
+  <div class="title-wrap">
+    <div class="kicker in">// TypeScript · Dinh Độc Lập · 10 đoạn code</div>
+    <h1 class="in">Đọc code game Dinh Độc Lập<br><span class="grad">Đại Chiến Sống Ảo 2v2</span></h1>
+    <p class="in muted" style="font-size:23px;margin-top:20px;max-width:1000px">Mười đoạn code thật trong game, chạy từng dòng với số liệu cụ thể: chạy chéo, Khung Vàng, chấm ảnh, đội thắng, lao, văng, khung dội biên, tên chỗ chụp và chia đội.</p>
+    <p class="in" style="margin-top:36px;font-size:18px;color:#8a91b4">← → hoặc Space: từng bước · Shift+→: sang slide · F: toàn màn hình · A: hiện hết</p>
+  </div>
+</section>
+
+<!-- ===== AGENDA ===== -->
+<section class="slide" id="agenda">
+  <div class="hdr in"><h2>Mục lục</h2><span class="muted" style="font-size:18px">· bấm vào mục để nhảy tới</span></div>
+  <div class="agenda in">
+    <div class="ag" tabindex="0" data-goto="clamp-move"><b>01</b>clampMove: chạy chéo không nhanh hơn</div>
+    <div class="ag" tabindex="0" data-goto="in-frame"><b>02</b>inFrame: có đứng trong Khung Vàng?</div>
+    <div class="ag" tabindex="0" data-goto="take-shot"><b>03</b>takeShot: bấm máy, chấm điểm</div>
+    <div class="ag" tabindex="0" data-goto="winner"><b>04</b>scores + winner: đội nào thắng</div>
+    <div class="ag" tabindex="0" data-goto="start-dash"><b>05</b>startDash: bấm Space để lao</div>
+    <div class="ag" tabindex="0" data-goto="move-body"><b>06</b>moveBody: bị húc thì văng, trượt dần</div>
+    <div class="ag" tabindex="0" data-goto="knock"><b>07</b>knock: cú húc văng đối thủ</div>
+    <div class="ag" tabindex="0" data-goto="step-frame"><b>08</b>stepFrame: khung dội ở biên</div>
+    <div class="ag" tabindex="0" data-goto="landmark"><b>09</b>landmarkAt: tấm ảnh chụp ở đâu</div>
+    <div class="ag" tabindex="0" data-goto="split-teams"><b>10</b>splitTeams: chia 2 đội</div>
+    <div class="ag" tabindex="0" data-goto="tong-ket"><b>11</b>Tổng kết: những mẫu hay gặp</div>
+  </div>
+  <div class="note blue in" style="margin-top:18px">Cả mười đoạn nằm trong <code class="i">src/sim.ts</code>, <code class="i">src/map.ts</code>, <code class="i">src/teams.ts</code>: TypeScript thuần, không dùng Phaser. Máy chủ chơi mạng và chế độ chơi với bot chạy chung đúng code này. Số liệu (tốc độ, lực húc, điểm) nằm trong <code class="i">src/config.ts</code>.</div>
+</section>
+
+<!-- ===== 1. clampMove ===== -->
+<section class="slide" id="clamp-move">
+  <div class="hdr in"><span class="qn">ĐOẠN 1</span><h2><code class="i">clampMove</code>: chạy chéo không được nhanh hơn</h2></div>
+  <div class="cols">
+    <div>
+      <div class="code-title in">src/sim.ts</div>
+      <div class="in">
+<script type="text/x-ts" id="c1">
+// Ép vector điều khiển về độ dài tối đa 1; số lạ coi như thả phím
+export function clampMove(x: number, y: number): Vec {
+  const d = Math.hypot(x, y);
+  if (!Number.isFinite(d)) return { x: 0, y: 0 };
+  return d > 1 ? { x: x / d, y: y / d } : { x, y };
+}
+</script>
+      </div>
+      <div class="card in" style="margin-top:14px"><h3>Đọc từng chữ</h3>
+        <p><code class="i">Math.hypot(x, y)</code>: độ dài vector, bằng √(x² + y²).<br><code class="i">a ? b : c</code>: nếu a đúng thì lấy b, sai thì lấy c.<br><code class="i">{ x, y }</code>: viết tắt của <code class="i">{ x: x, y: y }</code>.</p>
+      </div>
+      <div class="note in">Máy chủ gọi hàm này mỗi khi nhận phím của người chơi (<code class="i">setMove</code>). Ai gửi lén vector (100, 0) để chạy nhanh gấp 100 lần cũng bị ép về 1.</div>
+    </div>
+    <div>
+      <div class="vars in">
+        <div class="var"><span class="vn">x</span><span class="vb"><span id="d1-x" data-v0="?">?</span></span></div>
+        <div class="var"><span class="vn">y</span><span class="vb"><span id="d1-y" data-v0="?">?</span></span></div>
+        <div class="var"><span class="vn">d</span><span class="vb" style="min-width:80px"><span id="d1-d" data-v0="?">?</span></span></div>
+      </div>
+      <div class="vars in">
+        <div class="var"><span class="vn">trả về</span><span class="vb" style="min-width:180px"><span id="d1-r" data-v0="?">?</span></span></div>
+      </div>
+      <div class="say">Bấm → để chạy từng bước.</div>
+      <i class="f" style="display:none" data-hl="c1:2" data-v="d1-x:1;d1-y:-1" data-say="Bấm D (sang phải, x = 1) và W (lên trên, y = −1) cùng lúc: vector chéo (1, −1)."></i>
+      <i class="f" style="display:none" data-hl="c1:3" data-v="d1-d:1.414" data-say="Độ dài: √(1² + 1²) ≈ 1,414. Dài hơn 1 nghĩa là nếu để nguyên, chạy chéo sẽ nhanh hơn chạy thẳng 41%."></i>
+      <i class="f" style="display:none" data-hl="c1:4" data-say="d là số bình thường (hữu hạn) nên đi tiếp."></i>
+      <i class="f" style="display:none" data-hl="c1:5" data-v="d1-r:(0.707, -0.707)" data-say="d &gt; 1 nên chia cả hai cho d: (0,707; −0,707). Độ dài giờ đúng bằng 1, chạy chéo nhanh bằng chạy thẳng."></i>
+      <i class="f" style="display:none" data-hl="c1:2-3" data-v="d1-x:0.3;d1-y:0.4;d1-d:0.5;d1-r:?" data-say="Trên điện thoại, cần gạt cảm ứng chỉ đẩy nửa chừng: (0,3; 0,4). Độ dài 0,5."></i>
+      <i class="f" style="display:none" data-hl="c1:5" data-v="d1-r:(0.3, 0.4)" data-say="0,5 không lớn hơn 1 nên giữ nguyên. Đẩy nhẹ thì đi chậm, đẩy hết thì đi nhanh."></i>
+      <i class="f" style="display:none" data-hl="c1:4" data-v="d1-x:NaN;d1-y:0;d1-d:NaN;d1-r:(0, 0)" data-say="Máy chủ nhận được số hỏng (NaN) qua mạng. hypot ra NaN, không phải số hữu hạn, nên coi như thả phím: đứng yên (0, 0)."></i>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 2. inFrame ===== -->
+<section class="slide" id="in-frame">
+  <div class="hdr in"><span class="qn">ĐOẠN 2</span><h2><code class="i">inFrame</code>: có đứng trong Khung Vàng không?</h2></div>
+  <div class="cols">
+    <div>
+      <div class="code-title in">src/sim.ts (xuống dòng cho dễ đọc)</div>
+      <div class="in">
+<script type="text/x-ts" id="c2">
+export function inFrame(p: Vec, f: Vec): boolean {
+  return Math.abs(p.x - f.x) <= CFG.frame.w / 2
+    && Math.abs(p.y - f.y) <= CFG.frame.h / 2;
+}
+</script>
+      </div>
+      <div class="stage in">
+        <div class="gframe" style="left:130px;top:50px;width:200px;height:120px"></div>
+        <div class="lbl" style="left:118px;top:36px;transform:none;color:#b45309">Khung Vàng 200 × 120, tâm (450, 262)</div>
+        <div class="dot" style="left:230px;top:110px;background:#f59e0b;width:10px;height:10px;margin:-5px 0 0 -5px;border-width:0"></div>
+        <div class="dot" style="left:300px;top:148px;background:#2563eb"></div><div class="lbl" style="left:300px;top:148px;color:#2563eb">An (520, 300)</div>
+        <div class="dot" style="left:230px;top:178px;background:#0ea5e9"></div><div class="lbl" style="left:230px;top:178px;color:#0369a1">Bình (450, 330)</div>
+        <div class="axis">x tăng sang phải → · y tăng xuống dưới ↓</div>
+      </div>
+    </div>
+    <div>
+      <div class="vars in">
+        <div class="var"><span class="vn">|dx|</span><span class="vb"><span id="d2-dx" data-v0="?">?</span></span></div>
+        <div class="var"><span class="vn">|dy|</span><span class="vb"><span id="d2-dy" data-v0="?">?</span></span></div>
+        <div class="var"><span class="vn">trả về</span><span class="vb" style="min-width:80px"><span id="d2-r" data-v0="?">?</span></span></div>
+      </div>
+      <div class="note in"><code class="i">Math.abs</code> bỏ dấu âm: lệch trái 70 hay lệch phải 70 đều là 70. So với nửa khung (100 ngang, 60 dọc) là biết có lọt khung không.</div>
+      <div class="say">Bấm → để chạy từng bước.</div>
+      <i class="f" style="display:none" data-hl="c2:1" data-say="Khung Vàng rộng 200, cao 120 (CFG.frame), tâm đang ở (450, 262). An đứng ở (520, 300): có trong khung không?"></i>
+      <i class="f" style="display:none" data-hl="c2:2" data-v="d2-dx:70" data-say="|520 − 450| = 70. Nửa chiều rộng là 100. 70 ≤ 100: đúng."></i>
+      <i class="f" style="display:none" data-hl="c2:3" data-v="d2-dy:38;d2-r:true" data-say="|300 − 262| = 38 ≤ 60 (nửa chiều cao): đúng. Cả hai vế đúng nên An nằm trong khung."></i>
+      <i class="f" style="display:none" data-hl="c2:2" data-v="d2-dx:0;d2-dy:?;d2-r:?" data-say="Bình ở (450, 330): |450 − 450| = 0 ≤ 100, đúng."></i>
+      <i class="f" style="display:none" data-hl="c2:3" data-v="d2-dy:68;d2-r:false" data-say="|330 − 262| = 68 &gt; 60: sai. Dấu &amp;&amp; cần cả hai vế đúng, nên Bình ở ngoài khung dù đứng ngay giữa theo chiều ngang."></i>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 3. takeShot ===== -->
+<section class="slide" id="take-shot">
+  <div class="hdr in"><span class="qn">ĐOẠN 3</span><h2><code class="i">takeShot</code>: bấm máy và chấm điểm</h2></div>
+  <div class="cols">
+    <div>
+      <div class="code-title in">src/sim.ts (xuống dòng cho dễ đọc)</div>
+      <div class="in">
+<script type="text/x-ts" id="c3">
+private takeShot(): void {
+  const count = [0, 0];
+  const players = this.actors.map((a) => {
+    const inside = inFrame(a, this.frame);
+    if (inside) count[a.team]++;
+    return { id: a.id, x: a.x, y: a.y, inside };
+  });
+  this.shots.push({
+    x: this.frame.x, y: this.frame.y,
+    landmark: landmarkAt(this.frame),
+    points: [CFG.points[count[0]], CFG.points[count[1]]],
+    players,
+  });
+  this.events.push({ kind: "shot" });
+}
+</script>
+      </div>
+    </div>
+    <div>
+      <table class="in" style="margin-bottom:10px">
+        <tr><th>Số người của đội trong khung</th><th class="r">0</th><th class="r">1</th><th class="r">2</th></tr>
+        <tr><td><code class="i">CFG.points</code></td><td class="r">0</td><td class="r">40</td><td class="r">100</td></tr>
+      </table>
+      <div class="vars in">
+        <div class="var"><span class="vn">count</span><span class="vb" style="min-width:90px"><span id="d3-c" data-v0="?">?</span></span></div>
+        <div class="var"><span class="vn">Xanh</span><span class="vb"><span id="d3-a" data-v0="?">?</span></span></div>
+        <div class="var"><span class="vn">Đỏ</span><span class="vb"><span id="d3-b" data-v0="?">?</span></span></div>
+      </div>
+      <div class="say">Bấm → để chạy từng bước.</div>
+      <i class="f" style="display:none" data-hl="c3:2" data-v="d3-c:[0, 0]" data-say="Đồng hồ về 0, bấm máy. count đếm số người trong khung của từng đội: [Xanh, Đỏ]."></i>
+      <i class="f" style="display:none" data-hl="c3:4-5" data-v="d3-c:[1, 0]" data-say="An (đội Xanh, team = 0) đứng trong khung: count[0] tăng lên 1."></i>
+      <i class="f" style="display:none" data-hl="c3:4-5" data-v="d3-c:[2, 0]" data-say="Bình (Xanh) cũng trong khung: count[0] = 2."></i>
+      <i class="f" style="display:none" data-hl="c3:4-5" data-v="d3-c:[2, 1]" data-say="Chi (đội Đỏ, team = 1) trong khung: count[1] = 1."></i>
+      <i class="f" style="display:none" data-hl="c3:4" data-say="Dũng (Đỏ) vừa bị An húc văng ra ngoài: inside = false, count giữ nguyên [2, 1]."></i>
+      <i class="f" style="display:none" data-hl="c3:11" data-v="d3-a:100;d3-b:40" data-say="Tra bảng: Xanh đủ 2 người nên được points[2] = 100. Đỏ có 1 người nên được points[1] = 40. Tra bảng thay cho một chuỗi if."></i>
+      <i class="f" style="display:none" data-hl="c3:8-13" data-say="Tấm ảnh được cất vào this.shots, kèm vị trí khung, tên chỗ chụp (đoạn 9) và ai đứng trong khung."></i>
+      <i class="f" style="display:none" data-hl="c3:14" data-say="Bắn sự kiện “shot” để phần hình và âm thanh biết vừa có một tấm ảnh."></i>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 4. scores + winner ===== -->
+<section class="slide" id="winner">
+  <div class="hdr in"><span class="qn">ĐOẠN 4</span><h2><code class="i">scores</code> + <code class="i">winner</code>: đội nào thắng?</h2></div>
+  <div class="cols">
+    <div>
+      <div class="code-title in">src/sim.ts (xuống dòng cho dễ đọc)</div>
+      <div class="in">
+<script type="text/x-ts" id="c4">
+scores(): [number, number] {
+  return [
+    this.shots.reduce((s, p) => s + p.points[0], 0),
+    this.shots.reduce((s, p) => s + p.points[1], 0),
+  ];
+}
+
+winner(): Team | null {
+  const [a, b] = this.scores();
+  return a === b ? null : a > b ? 0 : 1;
+}
+</script>
+      </div>
+      <table class="in" style="margin-top:12px">
+        <tr><th>Tấm</th><th class="r">1</th><th class="r">2</th><th class="r">3</th><th class="r">4</th><th class="r">5</th><th class="r">6</th></tr>
+        <tr><td>Xanh</td><td class="r">100</td><td class="r">40</td><td class="r">0</td><td class="r">100</td><td class="r">40</td><td class="r">100</td></tr>
+        <tr><td>Đỏ</td><td class="r">40</td><td class="r">100</td><td class="r">40</td><td class="r">0</td><td class="r">100</td><td class="r">40</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="vars in">
+        <div class="var"><span class="vn">s</span><span class="vb" style="min-width:70px"><span id="d4-s" data-v0="?">?</span></span></div>
+        <div class="var"><span class="vn">a (Xanh)</span><span class="vb" style="min-width:70px"><span id="d4-a" data-v0="?">?</span></span></div>
+        <div class="var"><span class="vn">b (Đỏ)</span><span class="vb" style="min-width:70px"><span id="d4-b" data-v0="?">?</span></span></div>
+      </div>
+      <div class="vars in">
+        <div class="var"><span class="vn">winner</span><span class="vb" style="min-width:120px"><span id="d4-w" data-v0="?">?</span></span></div>
+      </div>
+      <div class="say">Bấm → để chạy từng bước.</div>
+      <i class="f" style="display:none" data-hl="c4:3" data-v="d4-s:0" data-say="Một trận có 6 tấm (CFG.shots). reduce đi qua từng tấm, cộng dồn vào s. Số 0 cuối dòng là giá trị ban đầu của s."></i>
+      <i class="f" style="display:none" data-hl="c4:3" data-v="d4-s:140" data-say="Tấm 1, 2, 3 của đội Xanh: s = 0 + 100 = 100, rồi 140, rồi 140 (tấm 3 được 0)."></i>
+      <i class="f" style="display:none" data-hl="c4:3" data-v="d4-s:380;d4-a:380" data-say="Tấm 4, 5, 6: 240, 280, 380. Tổng đội Xanh là 380."></i>
+      <i class="f" style="display:none" data-hl="c4:4" data-v="d4-b:320" data-say="Dòng 4 làm y hệt cho đội Đỏ, lấy points[1]: 40 + 100 + 40 + 0 + 100 + 40 = 320."></i>
+      <i class="f" style="display:none" data-hl="c4:9" data-say="winner gọi scores() rồi tách mảng ra hai biến: a = 380, b = 320."></i>
+      <i class="f" style="display:none" data-hl="c4:10" data-v="d4-w:0 (Xanh)" data-say="a === b? Không. a &gt; b? Có, nên trả về 0: đội Xanh thắng. Màn kết quả cộng +10 điểm xếp hạng cho Xanh (CFG.ratingDelta), trừ 10 của Đỏ."></i>
+      <i class="f" style="display:none" data-hl="c4:10" data-v="d4-a:300;d4-b:300;d4-w:null (hòa);d4-s:–" data-say="Nếu hai đội bằng điểm, ví dụ 300 và 300: trả về null, nghĩa là hòa, không ai được cộng hay bị trừ điểm xếp hạng."></i>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 5. startDash ===== -->
+<section class="slide" id="start-dash">
+  <div class="hdr in"><span class="qn">ĐOẠN 5</span><h2><code class="i">startDash</code>: bấm Space để lao</h2></div>
+  <div class="cols">
+    <div class="in">
+      <div class="code-title">src/sim.ts</div>
+<script type="text/x-ts" id="c5">
+export function startDash(a: Body, frame: Vec): boolean {
+  if (a.cd > 0 || a.stun > 0 || a.dashT > 0) return false;
+  const idle = !a.ix && !a.iy;
+  const x = idle ? frame.x - a.x : a.ix;
+  const y = idle ? frame.y - a.y : a.iy;
+  const d = Math.hypot(x, y);
+  if (d < 1e-6) return false;
+  a.dx = x / d;
+  a.dy = y / d;
+  a.dashT = CFG.dashTime;
+  a.cd = CFG.dashCooldown;
+  return true;
+}
+</script>
+      <div class="note blue"><code class="i">cd</code>: thời gian hồi chiêu · <code class="i">stun</code>: thời gian choáng · <code class="i">dashT</code>: thời gian lao còn lại · <code class="i">ix, iy</code>: phím đang giữ.</div>
+    </div>
+    <div>
+      <div class="vars in">
+        <div class="var"><span class="vn">cd</span><span class="vb"><span id="d5-cd" data-v0="?">?</span></span></div>
+        <div class="var"><span class="vn">idle</span><span class="vb" style="min-width:70px"><span id="d5-i" data-v0="?">?</span></span></div>
+        <div class="var"><span class="vn">x</span><span class="vb"><span id="d5-x" data-v0="?">?</span></span></div>
+        <div class="var"><span class="vn">y</span><span class="vb"><span id="d5-y" data-v0="?">?</span></span></div>
+      </div>
+      <div class="vars in">
+        <div class="var"><span class="vn">d</span><span class="vb"><span id="d5-d" data-v0="?">?</span></span></div>
+        <div class="var"><span class="vn">dx</span><span class="vb"><span id="d5-dx" data-v0="?">?</span></span></div>
+        <div class="var"><span class="vn">dy</span><span class="vb"><span id="d5-dy" data-v0="?">?</span></span></div>
+        <div class="var"><span class="vn">dashT</span><span class="vb"><span id="d5-t" data-v0="?">?</span></span></div>
+      </div>
+      <div class="say">Bấm → để chạy từng bước.</div>
+      <i class="f" style="display:none" data-hl="c5:1" data-say="An đứng yên ở (330, 422), Khung Vàng ở (450, 262). An bấm Space."></i>
+      <i class="f" style="display:none" data-hl="c5:2" data-v="d5-cd:0" data-say="Không đang hồi chiêu (cd = 0), không bị choáng, không đang lao: được lao."></i>
+      <i class="f" style="display:none" data-hl="c5:3" data-v="d5-i:true" data-say="ix và iy đều bằng 0 (không giữ phím nào), nên idle = true."></i>
+      <i class="f" style="display:none" data-hl="c5:4-5" data-v="d5-x:120;d5-y:-160" data-say="Đứng yên thì lao về phía tâm khung: x = 450 − 330 = 120, y = 262 − 422 = −160. (Đang chạy thì lao theo hướng đang chạy.)"></i>
+      <i class="f" style="display:none" data-hl="c5:6" data-v="d5-d:200" data-say="Độ dài: √(120² + 160²) = √40000 = 200."></i>
+      <i class="f" style="display:none" data-hl="c5:8-9" data-v="d5-dx:0.6;d5-dy:-0.8" data-say="Chia cho 200 được hướng dài đúng 1: (0,6; −0,8). Cách “chia cho độ dài” này giống hệt đoạn 1."></i>
+      <i class="f" style="display:none" data-hl="c5:10-11" data-v="d5-t:0.2;d5-cd:1.5" data-say="Lao trong 0,2 giây với tốc độ 620 (gần gấp 3 lần chạy thường 210), rồi phải chờ 1,5 giây mới lao lại được."></i>
+      <i class="f" style="display:none" data-hl="c5:2" data-v="d5-cd:1.0;d5-t:0" data-say="Nửa giây sau An bấm Space lần nữa: cd còn 1,0 &gt; 0 nên trả về false ngay dòng 2. Không spam lao được."></i>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 6. moveBody ===== -->
+<section class="slide" id="move-body">
+  <div class="hdr in"><span class="qn">ĐOẠN 6</span><h2><code class="i">moveBody</code>: bị húc thì văng, trượt chậm dần</h2></div>
+  <div class="cols">
+    <div class="in">
+      <div class="code-title">src/sim.ts</div>
+<script type="text/x-ts" id="c6">
+export function moveBody(a: Body, dt: number): void {
+  a.cd = Math.max(0, a.cd - dt);
+  if (a.dashT > 0) {
+    const t = Math.min(dt, a.dashT);
+    a.x += a.dx * CFG.dash * t;
+    a.y += a.dy * CFG.dash * t;
+    a.dashT = a.dashT - t < 1e-6 ? 0 : a.dashT - t;
+  } else if (a.stun <= 0) {
+    a.x += a.ix * CFG.run * dt;
+    a.y += a.iy * CFG.run * dt;
+  }
+  a.stun = Math.max(0, a.stun - dt);
+  if (a.vx || a.vy) {
+    a.x += a.vx * dt;
+    a.y += a.vy * dt;
+    const k = Math.exp(-CFG.friction * dt);
+    a.vx *= k;
+    a.vy *= k;
+    if (Math.hypot(a.vx, a.vy) < 5) a.vx = a.vy = 0;
+  }
+  pushOut(a, CFG.r);
+}
+</script>
+    </div>
+    <div>
+      <div class="vars in">
+        <div class="var"><span class="vn">x</span><span class="vb" style="min-width:76px"><span id="d6-x" data-v0="?">?</span></span></div>
+        <div class="var"><span class="vn">vx</span><span class="vb" style="min-width:86px"><span id="d6-v" data-v0="?">?</span></span></div>
+      </div>
+      <div class="vars in">
+        <div class="var"><span class="vn">stun</span><span class="vb"><span id="d6-s" data-v0="?">?</span></span></div>
+        <div class="var"><span class="vn">k</span><span class="vb" style="min-width:76px"><span id="d6-k" data-v0="?">?</span></span></div>
+      </div>
+      <div class="note in">Ba cách di chuyển cộng dồn: <b>lao</b> (dòng 3–7), <b>chạy theo phím</b> (dòng 8–10), <b>văng</b> do bị húc (dòng 13–20).</div>
+      <div class="say">Bấm → để chạy từng bước.</div>
+      <i class="f" style="display:none" data-hl="c6:1" data-v="d6-x:500;d6-v:-480;d6-s:0.3" data-say="Bình vừa bị húc (đoạn 7): vx = −480 (văng sang trái), choáng 0,3 giây. Cho dễ tính, mỗi lần gọi dt = 0,1 giây (thật ra game gọi khoảng 60 lần mỗi giây)."></i>
+      <i class="f" style="display:none" data-hl="c6:3,8" data-say="Không đang lao (dashT = 0). stun = 0,3 &gt; 0 nên cũng không chạy theo phím: Bình mất điều khiển."></i>
+      <i class="f" style="display:none" data-hl="c6:12" data-v="d6-s:0.2" data-say="Trừ thời gian choáng: còn 0,2 giây."></i>
+      <i class="f" style="display:none" data-hl="c6:14" data-v="d6-x:452" data-say="vx khác 0 nên Bình bị đẩy: x = 500 + (−480 × 0,1) = 452."></i>
+      <i class="f" style="display:none" data-hl="c6:16-18" data-v="d6-k:0.670;d6-v:-321.8" data-say="Ma sát: k = e^(−4 × 0,1) ≈ 0,670. Vận tốc văng chỉ còn 67%: −480 × 0,670 ≈ −321,8."></i>
+      <i class="f" style="display:none" data-hl="c6:12,14,16-18" data-v="d6-x:419.8;d6-v:-215.7;d6-s:0.1" data-say="Lần gọi kế tiếp: x = 452 − 32,2 ≈ 419,8, vận tốc còn −215,7. Mỗi lần chậm đi một ít, giống đẩy cái thùng trượt trên sàn."></i>
+      <i class="f" style="display:none" data-hl="c6:19" data-say="Khi tốc độ dưới 5 thì cho bằng 0 luôn. Cộng tất cả lại, cú húc đẩy đi khoảng 480 ÷ 4 = 120 điểm ảnh (đúng như ghi chú trong config.ts)."></i>
+      <i class="f" style="display:none" data-hl="c6:21" data-say="Cuối cùng pushOut (trong map.ts) đẩy Bình ra khỏi đài phun nước, cây, xe tăng và giữ trong sân."></i>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 7. knock ===== -->
+<section class="slide" id="knock">
+  <div class="hdr in"><span class="qn">ĐOẠN 7</span><h2><code class="i">knock</code>: cú húc văng đối thủ</h2></div>
+  <div class="cols">
+    <div class="in">
+      <div class="code-title">src/sim.ts (rút gọn: cuối hàm collide và hàm knock)</div>
+<script type="text/x-ts" id="c7">
+// cuối hàm collide(a, b): a và b vừa chạm nhau
+if (a.team === b.team) return;
+const aHits = a.dashT > 0 && !a.hits.has(b.id);
+const bHits = b.dashT > 0 && !b.hits.has(a.id);
+if (aHits) this.knock(a, b, nx, ny);
+if (bHits) this.knock(b, a, -nx, -ny);
+
+private knock(from: Actor, to: Actor, nx: number, ny: number): void {
+  from.hits.add(to.id);
+  to.vx = nx * CFG.knock;
+  to.vy = ny * CFG.knock;
+  to.stun = CFG.stun;
+  to.dashT = 0;
+  this.events.push({
+    kind: "hit",
+    x: (from.x + to.x) / 2,
+    y: (from.y + to.y) / 2,
+  });
+}
+</script>
+    </div>
+    <div>
+      <div class="vars in">
+        <div class="var"><span class="vn">aHits</span><span class="vb" style="min-width:76px"><span id="d7-h" data-v0="?">?</span></span></div>
+        <div class="var"><span class="vn">An.hits</span><span class="vb" style="min-width:76px"><span id="d7-l" data-v0="{ }">{ }</span></span></div>
+      </div>
+      <div class="vars in">
+        <div class="var"><span class="vn">Chi.vx</span><span class="vb"><span id="d7-x" data-v0="0">0</span></span></div>
+        <div class="var"><span class="vn">Chi.vy</span><span class="vb"><span id="d7-y" data-v0="0">0</span></span></div>
+        <div class="var"><span class="vn">Chi.stun</span><span class="vb"><span id="d7-s" data-v0="0">0</span></span></div>
+      </div>
+      <div class="say">Bấm → để chạy từng bước.</div>
+      <i class="f" style="display:none" data-hl="c7:1" data-say="An (Xanh) đang lao thì chạm Chi (Đỏ). Hướng từ An sang Chi là (nx, ny) = (0,6; 0,8)."></i>
+      <i class="f" style="display:none" data-hl="c7:2" data-say="Khác đội nên đi tiếp. Nếu An chạm Bình cùng đội thì dừng ở đây: đồng đội chỉ đẩy nhau ra, không húc văng nhau."></i>
+      <i class="f" style="display:none" data-hl="c7:3" data-v="d7-h:true" data-say="An đang lao (dashT &gt; 0) và chưa húc Chi lần nào trong cú lao này: aHits = true."></i>
+      <i class="f" style="display:none" data-hl="c7:5,9" data-v="d7-l:{ Chi }" data-say="Gọi knock(An, Chi). Ghi Chi vào danh sách “đã húc” của An."></i>
+      <i class="f" style="display:none" data-hl="c7:10-11" data-v="d7-x:288;d7-y:384" data-say="Chi văng theo hướng (0,6; 0,8) với lực 480: vx = 0,6 × 480 = 288, vy = 0,8 × 480 = 384. Phần trượt chậm dần là việc của moveBody (đoạn 6)."></i>
+      <i class="f" style="display:none" data-hl="c7:12-13" data-v="d7-s:0.3" data-say="Chi bị choáng 0,3 giây. Nếu Chi cũng đang lao thì cú lao bị ngắt (dashT = 0)."></i>
+      <i class="f" style="display:none" data-hl="c7:14-18" data-say="Sự kiện “hit” đặt ở điểm giữa hai người, để hiệu ứng va chạm hiện đúng chỗ."></i>
+      <i class="f" style="display:none" data-hl="c7:3" data-v="d7-h:false" data-say="Khung hình sau hai người vẫn còn chạm nhau, nhưng Chi đã có trong hits nên aHits = false. Một cú lao chỉ húc mỗi người một lần."></i>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 8. stepFrame ===== -->
+<section class="slide" id="step-frame">
+  <div class="hdr in"><span class="qn">ĐOẠN 8</span><h2><code class="i">stepFrame</code>: Khung Vàng chạy và dội ở biên</h2></div>
+  <div class="cols">
+    <div class="in">
+      <div class="code-title">src/sim.ts (xuống dòng cho dễ đọc)</div>
+<script type="text/x-ts" id="c8">
+export function stepFrame(
+  f: Vec & { vx: number; vy: number },
+  dt: number,
+): void {
+  f.x += f.vx * dt;
+  f.y += f.vy * dt;
+  if (f.x < FX0 || f.x > FX1) {
+    f.x = f.x < FX0 ? 2 * FX0 - f.x : 2 * FX1 - f.x;
+    f.vx = -f.vx;
+  }
+  if (f.y < FY0 || f.y > FY1) {
+    f.y = f.y < FY0 ? 2 * FY0 - f.y : 2 * FY1 - f.y;
+    f.vy = -f.vy;
+  }
+}
+</script>
+      <div class="note blue">Tâm khung chỉ được chạy trong <b>x từ 130 tới 770</b>, <b>y từ 232 tới 460</b> (vùng đi lại trừ đi nửa khung), để cả khung luôn nằm trong sân.</div>
+    </div>
+    <div>
+      <div class="vars in">
+        <div class="var"><span class="vn">f.x</span><span class="vb" style="min-width:70px"><span id="d8-x" data-v0="?">?</span></span></div>
+        <div class="var"><span class="vn">f.vx</span><span class="vb" style="min-width:70px"><span id="d8-vx" data-v0="?">?</span></span></div>
+      </div>
+      <div class="vars in">
+        <div class="var"><span class="vn">f.y</span><span class="vb" style="min-width:70px"><span id="d8-y" data-v0="?">?</span></span></div>
+        <div class="var"><span class="vn">f.vy</span><span class="vb" style="min-width:70px"><span id="d8-vy" data-v0="?">?</span></span></div>
+      </div>
+      <div class="meter in"><div class="track"><div class="fill" id="d8-m" data-v0="0"></div></div><div class="ticks"><span>FX0 = 130</span><span>f.x</span><span>FX1 = 770</span></div></div>
+      <div class="say">Bấm → để chạy từng bước.</div>
+      <i class="f" style="display:none" data-hl="c8:1-3" data-v="d8-x:760;d8-vx:150;d8-y:300;d8-vy:60;d8-m:98" data-say="Khung đang ở (760, 300), chạy với vận tốc (150, 60). Cho dt = 0,1 giây."></i>
+      <i class="f" style="display:none" data-hl="c8:5-6" data-v="d8-x:775;d8-y:306;d8-m:100" data-say="Di chuyển: x = 760 + 150 × 0,1 = 775, y = 300 + 60 × 0,1 = 306."></i>
+      <i class="f" style="display:none" data-hl="c8:7" data-say="775 &gt; 770 (FX1): khung lố biên phải 5 điểm ảnh."></i>
+      <i class="f" style="display:none" data-hl="c8:8" data-v="d8-x:765;d8-m:99" data-say="Dội lại như gương: 2 × 770 − 775 = 765. Lố ra 5 thì lùi vào trong 5."></i>
+      <i class="f" style="display:none" data-hl="c8:9" data-v="d8-vx:-150" data-say="Đổi chiều vận tốc ngang: từ giờ khung chạy sang trái."></i>
+      <i class="f" style="display:none" data-hl="c8:11" data-say="y = 306 vẫn nằm giữa 232 và 460 nên không dội theo chiều dọc."></i>
+      <i class="f" style="display:none" data-hl="" data-say="Sau mỗi tấm ảnh, vận tốc khung còn nhân thêm CFG.frame.mul = 1,25^0,4 ≈ 1,093: nhanh thêm khoảng 9% mỗi tấm, nên càng về cuối càng khó đứng trong khung."></i>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 9. landmarkAt ===== -->
+<section class="slide" id="landmark">
+  <div class="hdr in"><span class="qn">ĐOẠN 9</span><h2><code class="i">landmarkAt</code>: tấm ảnh chụp ở chỗ nào?</h2></div>
+  <div class="cols">
+    <div class="in">
+      <div class="code-title">src/map.ts (xuống dòng cho dễ đọc)</div>
+<script type="text/x-ts" id="c9">
+export function landmarkAt(c: Vec): string {
+  const off = Math.abs(c.x - CFG.w / 2);
+  if (Math.hypot(c.x - FOUNTAIN.x, c.y - FOUNTAIN.y) < 85)
+    return "Đài phun nước";
+  if (c.y > 425 && off < 190)
+    return "Cổng chính & xe tăng 390/843";
+  if (c.y < 275 && off < 200)
+    return "Tiền sảnh & cột cờ";
+  return "Vườn cây xanh";
+}
+</script>
+      <div class="note">Thứ tự các <code class="i">if</code> quan trọng: đài phun nước được hỏi trước. Gặp điều kiện đúng là <code class="i">return</code> luôn, các dòng sau không chạy. Sân rộng 900 (CFG.w), đài phun nước ở (450, 345).</div>
+    </div>
+    <div>
+      <div class="vars in">
+        <div class="var"><span class="vn">c</span><span class="vb" style="min-width:110px"><span id="d9-c" data-v0="?">?</span></span></div>
+        <div class="var"><span class="vn">off</span><span class="vb"><span id="d9-o" data-v0="?">?</span></span></div>
+        <div class="var"><span class="vn">tới đài</span><span class="vb"><span id="d9-d" data-v0="?">?</span></span></div>
+      </div>
+      <div class="vars in">
+        <div class="var"><span class="vn">trả về</span><span class="vb" style="min-width:240px"><span id="d9-r" data-v0="?">?</span></span></div>
+      </div>
+      <div class="say">Bấm → để chạy từng bước.</div>
+      <i class="f" style="display:none" data-hl="c9:2" data-v="d9-c:(480, 380);d9-o:30" data-say="Khung chụp ở (480, 380). off là khoảng cách tới đường giữa sân (x = 900 / 2 = 450): |480 − 450| = 30."></i>
+      <i class="f" style="display:none" data-hl="c9:3-4" data-v="d9-d:46;d9-r:Đài phun nước" data-say="Khoảng cách tới đài phun nước: √(30² + 35²) ≈ 46 &lt; 85. Trả về “Đài phun nước” và thoát luôn."></i>
+      <i class="f" style="display:none" data-hl="c9:2" data-v="d9-c:(500, 262);d9-o:50;d9-d:?;d9-r:?" data-say="Tấm khác: khung ở (500, 262), off = 50."></i>
+      <i class="f" style="display:none" data-hl="c9:3" data-v="d9-d:97" data-say="Tới đài phun nước: √(50² + 83²) ≈ 97, không nhỏ hơn 85. Đi tiếp."></i>
+      <i class="f" style="display:none" data-hl="c9:5" data-say="y = 262 không lớn hơn 425: không phải khu cổng chính."></i>
+      <i class="f" style="display:none" data-hl="c9:7-8" data-v="d9-r:Tiền sảnh &amp; cột cờ" data-say="y &lt; 275 và off &lt; 200: đúng cả hai. Đây là khu tiền sảnh, gần cột cờ."></i>
+      <i class="f" style="display:none" data-hl="c9:9" data-v="d9-c:(200, 400);d9-o:250;d9-d:256;d9-r:Vườn cây xanh" data-say="Khung ở (200, 400), lệch xa sang trái (off = 250): không khớp điều kiện nào, rơi xuống dòng cuối: “Vườn cây xanh”."></i>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 10. splitTeams ===== -->
+<section class="slide" id="split-teams">
+  <div class="hdr in"><span class="qn">ĐOẠN 10</span><h2><code class="i">splitTeams</code>: chia 4 người thành 2 đội</h2></div>
+  <div class="cols">
+    <div class="in">
+      <div class="code-title">src/teams.ts (xuống dòng cho dễ đọc)</div>
+<script type="text/x-ts" id="c10">
+export function splitTeams(
+  humans: string[],
+  bots: string[],
+  rng: Rng,
+): [string[], string[]] {
+  const [first, second, ...rest] = shuffle(rng, humans);
+  const pool = shuffle(rng, [...rest, ...bots]);
+  const a = [first, pool[0]];
+  const b = [...(second ? [second] : []), ...pool.slice(1)];
+  return rng() < 0.5 ? [a, b] : [b, a];
+}
+</script>
+      <div class="card" style="margin-top:12px"><h3>Đọc từng chữ</h3>
+        <p><code class="i">[first, second, ...rest] = mảng</code>: lấy phần tử 1, 2, phần còn lại gom vào rest.<br><code class="i">[...x, ...y]</code>: nối hai mảng.<br><code class="i">rng</code>: số ngẫu nhiên có seed, cùng seed thì xáo ra y như nhau.</p>
+      </div>
+    </div>
+    <div>
+      <div class="vars in">
+        <div class="var"><span class="vn">first</span><span class="vb"><span id="d10-f" data-v0="?">?</span></span></div>
+        <div class="var"><span class="vn">second</span><span class="vb"><span id="d10-s" data-v0="?">?</span></span></div>
+        <div class="var"><span class="vn">rest</span><span class="vb"><span id="d10-r" data-v0="?">?</span></span></div>
+      </div>
+      <div class="vars in">
+        <div class="var"><span class="vn">pool</span><span class="vb" style="min-width:150px"><span id="d10-p" data-v0="?">?</span></span></div>
+      </div>
+      <div class="vars in">
+        <div class="var"><span class="vn">a</span><span class="vb" style="min-width:120px"><span id="d10-a" data-v0="?">?</span></span></div>
+        <div class="var"><span class="vn">b</span><span class="vb" style="min-width:120px"><span id="d10-b" data-v0="?">?</span></span></div>
+      </div>
+      <div class="say">Bấm → để chạy từng bước.</div>
+      <i class="f" style="display:none" data-hl="c10:2-3" data-say="Phòng có 3 người thật An, Bình, Chi và 1 bot. Cần 2 đội, mỗi đội 2 người."></i>
+      <i class="f" style="display:none" data-hl="c10:6" data-v="d10-f:Chi;d10-s:An;d10-r:[Bình]" data-say="Xáo người thật được [Chi, An, Bình]. Tách ra: first = Chi, second = An, phần còn lại vào rest."></i>
+      <i class="f" style="display:none" data-hl="c10:7" data-v="d10-p:[Bot, Bình]" data-say="Trộn rest với các bot rồi xáo: pool = [Bot, Bình]."></i>
+      <i class="f" style="display:none" data-hl="c10:8" data-v="d10-a:[Chi, Bot]" data-say="Đội a: first và người đầu tiên của pool."></i>
+      <i class="f" style="display:none" data-hl="c10:9" data-v="d10-b:[An, Bình]" data-say="Đội b: second và phần còn lại của pool. first và second luôn ở hai đội khác nhau, nên đội nào cũng có ít nhất một người thật."></i>
+      <i class="f" style="display:none" data-hl="c10:10" data-say="Tung đồng xu lần cuối, để đội a không phải lúc nào cũng là đội Xanh."></i>
+      <i class="f" style="display:none" data-hl="c10:6-9" data-v="d10-f:An;d10-s:undefined;d10-r:[ ];d10-p:[Bot2, Bot3, Bot1];d10-a:[An, Bot2];d10-b:[Bot3, Bot1]" data-say="Chỉ có 1 người thật: second = undefined, nên (second ? [second] : []) cho ra mảng rỗng. An chơi cùng một bot, đội kia toàn bot."></i>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TỔNG KẾT ===== -->
+<section class="slide" id="tong-ket">
+  <div class="hdr in"><span class="qn">TỔNG KẾT</span><h2>Những mẫu code lặp đi lặp lại</h2></div>
+  <div class="cols3 in">
+    <div class="card"><h3>Chia cho độ dài</h3><p>clampMove, startDash và collide đều lấy <code class="i">x / d, y / d</code> để có hướng dài đúng 1, rồi nhân với tốc độ hay lực húc.</p></div>
+    <div class="card"><h3>Trị tuyệt đối so với nửa kích thước</h3><p>inFrame hỏi “lệch bao nhiêu” bằng <code class="i">Math.abs</code>, khỏi phải xét trái phải trên dưới riêng.</p></div>
+    <div class="card"><h3>Tra bảng thay vì if</h3><p><code class="i">CFG.points[count]</code> đổi số người thành điểm. Muốn đổi luật chấm thì sửa mảng trong config.ts.</p></div>
+    <div class="card good"><h3>Thời gian đếm lùi về 0</h3><p>cd, stun, dashT đều trừ dt mỗi khung hình và kẹp bằng <code class="i">Math.max(0, …)</code>. Lớn hơn 0 nghĩa là “đang bận”.</p></div>
+    <div class="card good"><h3>Phản chiếu ở biên</h3><p>stepFrame lố bao nhiêu thì dội lại bấy nhiêu và đổi dấu vận tốc, nên khung không bao giờ dính vào tường.</p></div>
+    <div class="card good"><h3>Một bộ luật cho mọi nơi</h3><p>Máy chủ, chế độ bot và máy người chơi (đoán trước vị trí) gọi cùng các hàm này, nên không ai thấy một trận khác.</p></div>
+  </div>
+  <div class="note blue in">Muốn tự thử: mở terminal trong thư mục <code class="i">dinh-doc-lap</code>, chạy <code class="i">npm test</code>. File <code class="i">tests/sim.test.ts</code> và <code class="i">tests/map.test.ts</code> kiểm tra luật chơi và bản đồ.</div>
+</section>
+
+</div></div>
+
+<div id="bar"></div>
+<div id="hint">← → / Space: từng bước · Shift+→: sang slide · Home: đầu · F: toàn màn hình · A: hiện hết</div>
+<div id="nav"><button id="prev" aria-label="Lùi">‹</button><span id="count">1/1</span><button id="next" aria-label="Tiếp">›</button></div>
+
+<script>
+(function(){
+  const KW=new Set("if else for while do return break continue switch case default class extends new delete true false import from export const let var function async await of in this throw try catch typeof private public readonly void null undefined type".split(" "));
+  const TY=new Set("number string boolean any Error Vec Body Actor Rng Team PhotoSim Frame AnimalType PlayerState GameMatchState PullingMiniGame FoodType ActiveAnimal CageInfo Player Stall Bot Scorable Set".split(" "));
+  const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  function hlLine(line){
+    const re=/(\/\/.*$|\/\*\*.*\*\/)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(\d+(?:\.\d+)?(?:e-?\d+)?|0x[0-9a-f]+)\b|\b([A-Za-z_]\w*)\b(\s*\()?/g;
+    let out="",last=0,m;
+    while((m=re.exec(line))){
+      out+=esc(line.slice(last,m.index));
+      if(m[1]) out+='<span class="c">'+esc(m[1])+'</span>';
+      else if(m[2]) out+='<span class="s">'+esc(m[2])+'</span>';
+      else if(m[3]) out+='<span class="n">'+m[3]+'</span>';
+      else if(m[4]){
+        const w=m[4];
+        const cls=KW.has(w)?"k":TY.has(w)?"t":m[5]?"fn":"";
+        out+=(cls?'<span class="'+cls+'">'+w+'</span>':w)+(m[5]?esc(m[5]):"");
+      }
+      last=re.lastIndex;
+    }
+    return out+esc(line.slice(last));
+  }
+  document.querySelectorAll('script[type="text/x-ts"]').forEach(sc=>{
+    const lines=sc.textContent.replace(/^\n/,"").replace(/\s+$/,"").split("\n");
+    const div=document.createElement("div");
+    div.className="code";
+    if(sc.id) div.id=sc.id;
+    div.innerHTML=lines.map((l,i)=>'<div class="ln"><span class="no">'+(i+1)+'</span><span>'+(hlLine(l)||" ")+'</span></div>').join("");
+    sc.replaceWith(div);
+  });
+
+  const deck=document.getElementById("deck");
+  const slides=[...document.querySelectorAll(".slide")];
+  let cur=0,step=0;
+  const frags=i=>[...slides[i].querySelectorAll(".f")];
+  function fit(){deck.style.transform=`scale(${Math.min(innerWidth/1280,innerHeight/720)*0.97})`}
+  addEventListener("resize",fit);fit();
+  function parse(f,key,m){(f.dataset[key]||"").split(";").filter(Boolean).forEach(p=>{const j=p.indexOf(":");m[p.slice(0,j)]=p.slice(j+1)})}
+  function applyState(){
+    const s=slides[cur],hl={},vv={};
+    frags(cur).slice(0,step).forEach(f=>{
+      if("hl" in f.dataset){const h={};parse(f,"hl",h);Object.keys(hl).forEach(k=>{if(!(k in h))hl[k]=""});Object.assign(hl,h)}
+      parse(f,"v",vv)});
+    s.querySelectorAll(".code").forEach(c=>{
+      const want=new Set();
+      (hl[c.id]||"").split(",").filter(Boolean).forEach(r=>{const [a,b]=r.split("-").map(Number);for(let i=a;i<=(b||a);i++)want.add(i)});
+      [...c.querySelectorAll(".ln")].forEach((l,i)=>l.classList.toggle("cur",want.has(i+1)));
+    });
+    s.querySelectorAll("[data-v0]").forEach(e=>{
+      const nv=vv[e.id]??e.dataset.v0;
+      if(e.classList.contains("fill")){e.style.width=nv+"%";return}
+      if(e.dataset.pos!==undefined){const [x,y]=nv.split(",");e.style.left=x+"px";e.style.top=y+"px";return}
+      if(e.textContent!==nv){e.textContent=nv;e.classList.remove("pop");void e.offsetWidth;e.classList.add("pop")}
+    });
+  }
+  function render(){
+    slides.forEach((s,i)=>{
+      s.classList.toggle("active",i===cur);
+      s.classList.toggle("past",i<cur);
+      frags(i).forEach((f,k)=>f.classList.toggle("on",i===cur&&k<step));
+    });
+    let say=null;
+    frags(cur).slice(0,step).forEach(f=>{if(f.dataset.say)say=f.dataset.say});
+    const sy=slides[cur].querySelector(".say");
+    if(sy&&!sy.dataset.d0)sy.dataset.d0=sy.textContent;
+    if(sy) sy.textContent=say||sy.dataset.d0;
+    document.getElementById("count").textContent=(cur+1)+"/"+slides.length;
+    document.getElementById("bar").style.width=((cur+1)/slides.length*100)+"%";
+    applyState();
+    history.replaceState(null,"","#"+slides[cur].id);
+  }
+  function next(){const n=frags(cur).length;if(step<n)step++;else if(cur<slides.length-1){cur++;step=0}render()}
+  function prev(){if(step>0)step--;else if(cur>0){cur--;step=frags(cur).length}render()}
+  function go(i,s=0){cur=Math.max(0,Math.min(slides.length-1,i));step=s;render()}
+  addEventListener("keydown",e=>{
+    if(e.target.dataset&&e.target.dataset.goto&&e.key==="Enter"){e.target.click();return}
+    if(["ArrowRight","PageDown"," ","Enter"].includes(e.key)){e.preventDefault();e.shiftKey?go(cur+1):next()}
+    else if(["ArrowLeft","PageUp","Backspace"].includes(e.key)){e.preventDefault();e.shiftKey?go(cur-1):prev()}
+    else if(e.key==="Home")go(0);
+    else if(e.key==="End")go(slides.length-1);
+    else if(e.key==="f"||e.key==="F"){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()?.catch(()=>{})}
+    else if(e.key==="a"||e.key==="A"){step=frags(cur).length;render()}
+  });
+  document.getElementById("next").onclick=next;
+  document.getElementById("prev").onclick=prev;
+  document.querySelectorAll("[data-goto]").forEach(el=>el.onclick=()=>go(slides.findIndex(s=>s.id===el.dataset.goto)));
+  let tx=null;
+  addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});
+  addEventListener("touchend",e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)dx<0?next():prev();tx=null});
+  const idx=slides.findIndex(s=>s.id===location.hash.slice(1));
+  go(idx>=0?idx:0);
+  addEventListener("hashchange",()=>{const j=slides.findIndex(s=>s.id===location.hash.slice(1));if(j>=0&&j!==cur)go(j)});
+})();
+</script>
+</body></html>
